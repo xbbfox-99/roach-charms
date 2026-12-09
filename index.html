@@ -1,0 +1,2482 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>大眼小強娃娃吊飾牆 — Q版絨毛蟑螂吊飾大集合</title>
+  <meta name="description" content="打開滿滿都是大眼露齒領結Q版絨毛蟑螂吊飾的療癒互動展示牆，支援滑鼠輕撥擺動、整面搖晃、全員起飛模式與扭蛋抽吊飾。" />
+  <meta property="og:title" content="大眼小強娃娃吊飾牆 — Q版絨毛蟑螂吊飾" />
+  <meta property="og:description" content="點開滿滿都是大眼露齒黑領結 Q 版絨毛蟑螂吊飾！滑過去會晃動踢腳，點一下還會捏捏說話喔！" />
+  <style>
+    :root {
+      --bg: #fdf8f3;
+      --surface: #ffffff;
+      --surface-soft: #f7efe6;
+      --border: #e6d7c7;
+      --border-soft: #efe4d7;
+      --fg: #3b281c;
+      --muted: #7d6454;
+      --primary: #8c4f2b;
+      --primary-fg: #ffffff;
+      --secondary: #f3e4d4;
+      --secondary-fg: #4a2e1d;
+      --warning: #d97706;
+      --dot: rgba(110, 74, 48, 0.13);
+      --shadow-sm: 0 2px 8px rgba(72, 42, 20, 0.07);
+      --shadow-lg: 0 22px 48px rgba(40, 22, 10, 0.24);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1d1612;
+        --surface: #281f1a;
+        --surface-soft: #332720;
+        --border: #47362c;
+        --border-soft: #3a2c24;
+        --fg: #f6ebe1;
+        --muted: #b8a08e;
+        --primary: #d98a52;
+        --primary-fg: #1d130d;
+        --secondary: #3b2d24;
+        --secondary-fg: #f3e2d3;
+        --warning: #f59e0b;
+        --dot: rgba(246, 235, 225, 0.11);
+        --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
+        --shadow-lg: 0 24px 52px rgba(0, 0, 0, 0.55);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: ui-rounded, "Hiragino Maru Gothic ProN", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 14px;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding: 14px 24px;
+      }
+    }
+
+    .header-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @media (min-width: 640px) {
+      .brand-title {
+        font-size: 18px;
+      }
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .count-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .count-badge strong {
+      color: var(--primary);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--fg);
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: var(--secondary);
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: transparent;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary);
+      opacity: 0.9;
+    }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--secondary-fg);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      opacity: 0.9;
+    }
+
+    .mobile-only {
+      display: inline-flex;
+    }
+
+    @media (min-width: 640px) {
+      .mobile-only {
+        display: none;
+      }
+    }
+
+    /* Controls row */
+    .controls-panel {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .controls-panel.open {
+      display: flex;
+    }
+
+    @media (min-width: 640px) {
+      .controls-panel {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 0;
+        border-top: none;
+      }
+    }
+
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 2px 0;
+      scrollbar-width: none;
+    }
+
+    .filter-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--fg);
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      background: var(--secondary);
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: transparent;
+    }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    /* Main Display Wall */
+    .main-wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 16px 14px 36px;
+    }
+
+    @media (min-width: 640px) {
+      .main-wrap {
+        padding: 22px 24px 44px;
+      }
+    }
+
+    .flying-banner {
+      margin-bottom: 14px;
+      padding: 10px 16px;
+      border-radius: 14px;
+      border: 1.5px solid var(--warning);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pegboard-wall {
+      background-color: var(--surface);
+      background-image: radial-gradient(var(--dot) 1.6px, transparent 1.6px);
+      background-size: 24px 24px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      padding: 14px 12px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    @media (min-width: 640px) {
+      .pegboard-wall {
+        padding: 20px 22px 24px;
+      }
+    }
+
+    .display-rod {
+      height: 11px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.48) 0%, rgba(180,152,122,0.58) 55%, rgba(105,82,62,0.48) 100%);
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.16), inset 0 1px 1px rgba(255, 255, 255, 0.55);
+    }
+
+    /* Responsive Charms Grid */
+    .charm-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 10px;
+      row-gap: 20px;
+      align-items: start;
+    }
+
+    @media (min-width: 560px) {
+      .charm-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        column-gap: 16px;
+        row-gap: 26px;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .charm-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1040px) {
+      .charm-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+    }
+
+    /* Individual Charm Slot */
+    .charm-slot {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    .hook-pin {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #fff7e6 0%, #d9b676 55%, #8c6a32 100%);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.28);
+      z-index: 2;
+      position: relative;
+    }
+
+    .charm-pendulum {
+      transform-origin: 50% 4px;
+      will-change: transform;
+      cursor: grab;
+      margin-top: -5px;
+      position: relative;
+      transition: filter 0.18s ease;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+
+    .charm-pendulum:active {
+      cursor: grabbing;
+    }
+
+    .charm-pendulum:hover {
+      filter: drop-shadow(0 14px 16px rgba(0, 0, 0, 0.24));
+    }
+
+    .charm-svg-wrap {
+      filter: drop-shadow(0 7px 9px rgba(0, 0, 0, 0.19));
+      width: 100%;
+      max-width: 148px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .charm-svg {
+      width: 100%;
+      height: auto;
+      overflow: visible;
+      display: block;
+    }
+
+    .charm-svg-large {
+      width: 176px;
+      height: 240px;
+      overflow: visible;
+      display: block;
+    }
+
+    .charm-meta {
+      margin-top: 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      text-align: center;
+      padding: 0 4px;
+    }
+
+    .inspect-trigger {
+      background: transparent;
+      border: none;
+      padding: 2px 4px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--fg);
+      cursor: pointer;
+      line-height: 1.25;
+      transition: color 0.15s ease;
+    }
+
+    .inspect-trigger:hover {
+      color: var(--primary);
+    }
+
+    .rarity-pill {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .empty-state {
+      padding: 52px 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .wall-footer {
+      margin-top: 26px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .wall-footer-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Animations */
+    @keyframes antennaSwayL {
+      0%, 100% { transform: rotate(0deg); }
+      40% { transform: rotate(-6deg); }
+      75% { transform: rotate(4deg); }
+    }
+    @keyframes antennaSwayR {
+      0%, 100% { transform: rotate(0deg); }
+      40% { transform: rotate(6deg); }
+      75% { transform: rotate(-4deg); }
+    }
+    .antenna-l {
+      transform-origin: 64px 58px;
+      animation: antennaSwayL 3.1s ease-in-out infinite;
+    }
+    .antenna-r {
+      transform-origin: 76px 58px;
+      animation: antennaSwayR 3.1s ease-in-out infinite;
+    }
+
+    @keyframes legWiggle {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(5deg); }
+    }
+    .charm-pendulum:hover .plush-legs,
+    .is-flying .plush-legs {
+      transform-origin: 70px 150px;
+      animation: legWiggle 0.28s ease-in-out infinite;
+    }
+
+    @keyframes wingFlapL {
+      0%, 100% { transform: rotate(-10deg) scaleY(1); }
+      50% { transform: rotate(-38deg) scaleY(0.86); }
+    }
+    @keyframes wingFlapR {
+      0%, 100% { transform: rotate(10deg) scaleY(1); }
+      50% { transform: rotate(38deg) scaleY(0.86); }
+    }
+    .wing-flap-l {
+      transform-origin: 54px 128px;
+      animation: wingFlapL 0.14s ease-in-out infinite;
+    }
+    .wing-flap-r {
+      transform-origin: 86px 128px;
+      animation: wingFlapR 0.14s ease-in-out infinite;
+    }
+
+    @keyframes sparklePop {
+      0%, 100% { transform: scale(0.85); opacity: 0.7; }
+      50% { transform: scale(1.22); opacity: 1; }
+    }
+    .rare-sparkle {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: sparklePop 1.6s ease-in-out infinite;
+    }
+
+    @keyframes charmDropIn {
+      0% { opacity: 0; transform: translateY(-22px) scale(0.76); }
+      65% { opacity: 1; transform: translateY(4px) scale(1.04); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .charm-enter {
+      animation: charmDropIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes floatBubble {
+      0% { opacity: 0; transform: translate(-50%, 6px) scale(0.82); }
+      16% { opacity: 1; transform: translate(-50%, -6px) scale(1.03); }
+      80% { opacity: 1; transform: translate(-50%, -18px) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -28px) scale(0.92); }
+    }
+    .speech-pop {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      z-index: 30;
+      pointer-events: none;
+      white-space: nowrap;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--fg);
+      color: var(--bg);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+      animation: floatBubble 1.35s ease-out forwards;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(15, 10, 6, 0.58);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      border-radius: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+
+    .modal-card-sm {
+      max-width: 380px;
+      text-align: center;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      gap: 8px;
+    }
+
+    .modal-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .close-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .close-btn:hover {
+      background: var(--secondary);
+    }
+
+    .modal-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .inspector-stage {
+      perspective: 900px;
+      width: 100%;
+      height: 260px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--dot) 1.5px, transparent 1.5px);
+      background-size: 20px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      cursor: grab;
+    }
+
+    .inspector-charm-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.12s ease-out;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stage-hint {
+      position: absolute;
+      bottom: 8px;
+      right: 10px;
+      font-size: 12px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .inspector-desc {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    .hw-row {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .hw-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .hw-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hw-btn.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: transparent;
+    }
+
+    .modal-actions {
+      width: 100%;
+      display: flex;
+      gap: 8px;
+    }
+
+    .modal-actions .btn {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 12px;
+    }
+
+    .gacha-visual {
+      width: 180px;
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gacha-caption p {
+      margin: 4px 0 0;
+    }
+
+    @keyframes capsuleShake {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      20% { transform: rotate(-16deg) scale(1.06); }
+      40% { transform: rotate(15deg) scale(1.08); }
+      60% { transform: rotate(-12deg) scale(1.05); }
+      80% { transform: rotate(10deg) scale(1.03); }
+    }
+    .capsule-shaking {
+      animation: capsuleShake 0.65s ease-in-out;
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Sticky Header -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <div class="header-top">
+          <div class="brand">
+            <div class="brand-icon" aria-hidden="true">
+              <svg viewBox="0 0 60 64" width="32" height="32">
+                <line x1="27" y1="18" x2="21" y2="4" stroke="#6f4324" stroke-width="2.4" stroke-linecap="round"/>
+                <line x1="33" y1="18" x2="40" y2="4" stroke="#6f4324" stroke-width="2.4" stroke-linecap="round"/>
+                <ellipse cx="30" cy="45" rx="15" ry="15" fill="#ebd2bc" stroke="#c4a084" stroke-width="1.2"/>
+                <ellipse cx="30" cy="29" rx="12" ry="10" fill="#f3dfd0"/>
+                <ellipse cx="22" cy="19" rx="9" ry="7.5" transform="rotate(-12 22 19)" fill="#ffffff" stroke="#d4d8de" stroke-width="1"/>
+                <ellipse cx="38" cy="18" rx="9" ry="7.5" transform="rotate(10 38 18)" fill="#ffffff" stroke="#d4d8de" stroke-width="1"/>
+                <circle cx="23.5" cy="18.5" r="1.8" fill="#5c3018"/>
+                <circle cx="36.5" cy="17.5" r="1.8" fill="#5c3018"/>
+                <path d="M23 28 Q30 31 37 28 Q37 35 30 35.5 Q23 35 23 28 Z" fill="#ffffff"/>
+                <path d="M26 29.2 V34 M30 29.6 V34.8 M34 29.2 V34" stroke="#5a3420" stroke-width="1.5" stroke-linecap="round"/>
+                <ellipse cx="26" cy="40" rx="4.5" ry="3.4" fill="#1e1e1e"/>
+                <ellipse cx="34" cy="40" rx="4.5" ry="3.4" fill="#1e1e1e"/>
+                <circle cx="30" cy="40" r="2.5" fill="#111111"/>
+                <path d="M16 48 Q30 51 44 48" fill="none" stroke="#5a3420" stroke-width="1.5"/>
+              </svg>
+            </div>
+            <div class="brand-text">
+              <h1 class="brand-title">大眼小強娃娃吊飾牆</h1>
+              <p class="brand-sub">大白眼＋露齒笑＋黑領結絨毛吊飾・滑鼠撥動會搖晃、點擊捏捏說話</p>
+            </div>
+          </div>
+
+          <div class="header-right">
+            <span class="count-badge">
+              掛滿 <strong id="charm-count">24</strong> 隻
+            </span>
+            <button id="btn-sound" type="button" class="btn" title="切換娃娃捏捏音效" aria-pressed="true">
+              音效：開
+            </button>
+            <button id="btn-mobile-controls" type="button" class="btn btn-secondary mobile-only">
+              工具
+            </button>
+          </div>
+        </div>
+
+        <!-- Controls Row -->
+        <div id="controls-panel" class="controls-panel">
+          <div id="filter-bar" class="filter-bar" role="tablist" aria-label="吊飾系列篩選">
+            <button data-filter="all" class="filter-btn active">全部款式</button>
+            <button data-filter="classic" class="filter-btn">原版黑領結</button>
+            <button data-filter="foodie" class="filter-btn">吃貨絨毛</button>
+            <button data-filter="costume" class="filter-btn">可愛變裝</button>
+            <button data-filter="rare" class="filter-btn">閃亮稀有</button>
+          </div>
+
+          <div class="action-bar">
+            <button id="btn-add-classic" type="button" class="btn btn-primary">+ 再掛 8 隻原版</button>
+            <button id="btn-add-batch" type="button" class="btn">+ 隨機掛 8 隻</button>
+            <button id="btn-shake-all" type="button" class="btn">搖晃整面牆</button>
+            <button id="btn-flying-mode" type="button" class="btn" aria-pressed="false">全員起飛</button>
+            <button id="btn-gacha" type="button" class="btn btn-secondary">抽扭蛋</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Display Wall -->
+  <main class="main-wrap">
+    <div id="flying-banner" class="flying-banner hidden">
+      <span>警報！全牆大眼小強娃娃已張開絨毛小翅膀起飛！（別怕，它們被吊飾扣環牢牢扣住了）</span>
+      <button id="btn-calm-down" type="button" class="btn btn-secondary">收起翅膀</button>
+    </div>
+
+    <section class="pegboard-wall">
+      <div class="display-rod"></div>
+
+      <div id="charm-wall" class="charm-grid"></div>
+
+      <div id="empty-state" class="empty-state hidden">
+        <span>這個分類暫時還沒有小強吊飾，去抽扭蛋或再掛幾隻吧！</span>
+        <button id="btn-reset-filter" type="button" class="btn btn-primary">顯示全部小強</button>
+      </div>
+
+      <div class="wall-footer">
+        <span id="status-hint">小提示：滑鼠掃過去小強娃娃會晃動踢腳；點擊會「啾」一聲冒出搞笑台詞；雙擊可 3D 檢視與更換扣環。</span>
+        <div class="wall-footer-actions">
+          <button id="btn-add-more-bottom" type="button" class="btn btn-secondary">再掛一整排 (+12)</button>
+          <button id="btn-reset-wall" type="button" class="btn">重新排整齊</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 3D Plush Charm Inspector Modal -->
+  <div id="inspector-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="inspector-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div class="modal-title-wrap">
+          <span id="inspector-rarity" class="rarity-pill"></span>
+          <h2 id="inspector-title" class="modal-title">吊飾詳情</h2>
+        </div>
+        <button id="btn-close-inspector" type="button" class="close-btn" aria-label="關閉">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div id="inspector-stage" class="inspector-stage">
+          <div id="inspector-charm-3d" class="inspector-charm-3d"></div>
+          <span class="stage-hint">移動游標可 3D 轉動娃娃</span>
+        </div>
+
+        <p id="inspector-desc" class="inspector-desc"></p>
+
+        <div class="hw-row">
+          <span class="hw-label">更換吊飾扣環：</span>
+          <div class="hw-group">
+            <button data-hw="ball" class="btn hw-btn">銀色珠鍊</button>
+            <button data-hw="gold" class="btn hw-btn">金色龍蝦扣</button>
+            <button data-hw="heart" class="btn hw-btn">愛心扣</button>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button id="btn-download-svg" type="button" class="btn btn-primary">下載此吊飾 SVG</button>
+          <button id="btn-clone-charm" type="button" class="btn btn-secondary">再多掛一隻同款</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gacha Modal -->
+  <div id="gacha-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="gacha-title">
+    <div class="modal-card modal-card-sm">
+      <div class="modal-head">
+        <h2 id="gacha-title" class="modal-title">小強娃娃扭蛋機</h2>
+        <button id="btn-close-gacha" type="button" class="close-btn" aria-label="關閉">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="gacha-visual" class="gacha-visual"></div>
+        <div id="gacha-caption" class="gacha-caption">
+          <p style="font-size:14px;font-weight:800;">轉一隻大眼小強娃娃吊飾！</p>
+          <p style="font-size:12px;color:var(--muted);">有機會抽中 SSR 起飛強、UR 黃金大眼強</p>
+        </div>
+        <div class="modal-actions">
+          <button id="btn-roll-gacha" type="button" class="btn btn-primary">轉扭蛋並掛上牆！</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. PLUSHIE BIG-EYED COCKROACH CHARM CATALOG (24 Designs)
+    // =========================================================
+    const ROACH_DESIGNS = [
+      {
+        id: 'classic-og',
+        name: '原版黑領結強',
+        category: 'classic',
+        rarity: 'N',
+        bellyLight: '#f8ebe0',
+        bellyMid: '#ecd5c0',
+        bellyShadow: '#d4b397',
+        shellBack: '#5a3118',
+        legColor: '#ba7f4d',
+        legLight: '#d49a68',
+        bowColor: '#1e1e1e',
+        bowAccent: '#3a3a3a',
+        pupilMode: 'classic',
+        mouthMode: 'classic',
+        pose: 'classic',
+        accessory: 'none',
+        hardware: 'ball',
+        quotes: ['嘻嘻！掛包包上吧！', '我有打黑領結超正式🎩', '軟綿綿毛絨絨的～'],
+        desc: '經典原版造型！大顆鼓鼓白眼球配迷你棕眼珠、露齒燦笑、黑色毛絨領結與六條垂墜小軟腳，還原度滿分。'
+      },
+      {
+        id: 'classic-derpy',
+        name: '鬥雞眼呆萌強',
+        category: 'classic',
+        rarity: 'N',
+        bellyLight: '#f8ebe0',
+        bellyMid: '#ecd5c0',
+        bellyShadow: '#d4b397',
+        shellBack: '#5a3118',
+        legColor: '#ba7f4d',
+        legLight: '#d49a68',
+        bowColor: '#1e1e1e',
+        bowAccent: '#3a3a3a',
+        pupilMode: 'cross',
+        mouthMode: 'wide',
+        pose: 'classic',
+        accessory: 'none',
+        hardware: 'gold',
+        quotes: ['呃…我看不到鼻子啦！', '呆萌也是一種魅力😁', '不要戳我大眼睛！'],
+        desc: '原版黑領結的呆萌眼神版，兩顆迷你小眼珠微微往中間集中，配上燦爛大白牙超級紓壓。'
+      },
+      {
+        id: 'classic-wave',
+        name: '舉手打招呼強',
+        category: 'classic',
+        rarity: 'N',
+        bellyLight: '#f8ebe0',
+        bellyMid: '#ecd5c0',
+        bellyShadow: '#d4b397',
+        shellBack: '#5a3118',
+        legColor: '#ba7f4d',
+        legLight: '#d49a68',
+        bowColor: '#1e1e1e',
+        bowAccent: '#3a3a3a',
+        pupilMode: 'side',
+        mouthMode: 'classic',
+        pose: 'wave',
+        accessory: 'none',
+        hardware: 'ball',
+        quotes: ['哈囉～帶我回家嘛👋', '今天也要開心笑喔！', '你看我可愛嗎？'],
+        desc: '熱情舉起毛絨小手手揮舞的原版黑領結小強，掛在書包上路人回頭率百分百。'
+      },
+      {
+        id: 'tangerine-hood',
+        name: '小橘子頭套強',
+        category: 'costume',
+        rarity: 'SR',
+        bellyLight: '#f8ebe0',
+        bellyMid: '#ecd5c0',
+        bellyShadow: '#d4b397',
+        shellBack: '#5a3118',
+        legColor: '#ba7f4d',
+        legLight: '#d49a68',
+        bowColor: '#f97316',
+        bowAccent: '#fb923c',
+        pupilMode: 'classic',
+        mouthMode: 'classic',
+        pose: 'classic',
+        accessory: 'tangerine',
+        hardware: 'heart',
+        quotes: ['借隔壁兔兔的橘子帽🍊', '大吉大利橘子強！', '針織帽好暖和喔～'],
+        desc: '偷偷戴上超可愛的手工針織橘子頭套與頭頂小柑橘，暖呼呼橘子系超萌造型！'
+      },
+      {
+        id: 'classic-wide',
+        name: '超驚訝大眼強',
+        category: 'classic',
+        rarity: 'N',
+        bellyLight: '#f8ebe0',
+        bellyMid: '#ecd5c0',
+        bellyShadow: '#d4b397',
+        shellBack: '#5a3118',
+        legColor: '#ba7f4d',
+        legLight: '#d49a68',
+        bowColor: '#1e1e1e',
+        bowAccent: '#3a3a3a',
+        pupilMode: 'outward',
+        mouthMode: 'nervous',
+        pose: 'panic',
+        accessory: 'none',
+        hardware: 'ball',
+        quotes: ['哇！你突然打開燈了！', '眼睛瞪到最大顆👀', '別怕我是毛絨娃娃！'],
+        desc: '眼珠往兩側張望、一臉剛被開燈嚇到的原版黑領結小強，六條小軟腳緊張地微微翹起。'
+      },
+      {
+        id: 'flying-plush',
+        name: '起飛警報強',
+        category: 'rare',
+        rarity: 'SSR',
+        bellyLight: '#f8ebe0',
+        bellyMid: '#ecd5c0',
+        bellyShadow: '#d4b397',
+        shellBack: '#5a3118',
+        legColor: '#ba7f4d',
+        legLight: '#d49a68',
+        bowColor: '#1e1e1e',
+        bowAccent: '#3a3a3a',
+        pupilMode: 'up',
+        mouthMode: 'wide',
+        pose: 'panic',
+        accessory: 'none',
+        hardware: 'gold',
+        forceWings: true,
+        quotes: ['我要起飛囉！！🪽', '毛絨翅膀全速拍動！', '飛向你的方向～😁'],
+        desc: '傳說中讓全場尖叫的起飛型態！但配上圓滾滾大白眼與傻呼呼露齒笑，只剩下滿格喜感。'
+      },
+      {
+        id: 'boba-plush',
+        name: '珍奶成癮強',
+        category: 'foodie',
+        rarity: 'R',
+        bellyLight: '#f7e6d2',
+        bellyMid: '#e6c6a5',
+        bellyShadow: '#caa27b',
+        shellBack: '#5c361d',
+        legColor: '#b57b48',
+        legLight: '#cf9563',
+        bowColor: '#1e1e1e',
+        bowAccent: '#3a3a3a',
+        pupilMode: 'classic',
+        mouthMode: 'classic',
+        pose: 'classic',
+        accessory: 'boba',
+        hardware: 'ball',
+        quotes: ['微糖少冰加珍珠🧋', '喝完這杯超滿足！', '牙齒白白也要喝珍奶'],
+        desc: '打著招牌黑領結、手裡緊緊抱著一杯毛絨珍珠奶茶的吃貨小強，肚子圓得像顆小布丁。'
+      },
+      {
+        id: 'golden-ur',
+        name: '黃金閃亮強',
+        category: 'rare',
+        rarity: 'UR',
+        bellyLight: '#fff8d6',
+        bellyMid: '#f7df8b',
+        bellyShadow: '#d9b148',
+        shellBack: '#8f5e0c',
+        legColor: '#d49a2a',
+        legLight: '#f0be56',
+        bowColor: '#b45309',
+        bowAccent: '#f59e0b',
+        pupilMode: 'star',
+        mouthMode: 'wide',
+        pose: 'wave',
+        accessory: 'sparkles',
+        hardware: 'gold',
+        isGolden: true,
+        quotes: ['24K黃金毛絨小強✨', '掛著馬上招大財！', '亮晶晶露齒笑😁'],
+        desc: '極稀有香檳金絨毛限定款，眼神裡閃著星星光芒，是小強娃娃收藏家夢寐以求的傳說級吊飾。'
+      },
+      {
+        id: 'king-plush',
+        name: '皇冠強哥',
+        category: 'rare',
+        rarity: 'SR',
+        bellyLight: '#f8ebe0',
+        bellyMid: '#ecd5c0',
+        bellyShadow: '#d4b397',
+        shellBack: '#5a3118',
+        legColor: '#ba7f4d',
+        legLight: '#d49a68',
+        bowColor: '#b91c1c',
+        bowAccent: '#ef4444',
+        pupilMode: 'classic',
+        mouthMode: 'wide',
+        pose: 'classic',
+        accessory: 'crown',
+        hardware: 'gold',
+        quotes: ['本王笑得最燦爛👑', '廚房娃娃界霸主！', '快來瞻仰本王的領結'],
+        desc: '兩顆大白眼中間穩穩頂著一頂金色不織布小皇冠，換上酒紅絲絨領結氣場全開。'
+      },
+      {
+        id: 'ribbon-pink',
+        name: '粉嫩蝴蝶結強',
+        category: 'costume',
+        rarity: 'N',
+        bellyLight: '#fcf0ec',
+        bellyMid: '#f2dad3',
+        bellyShadow: '#d9b8ae',
+        shellBack: '#6e3d2a',
+        legColor: '#c2865b',
+        legLight: '#dba076',
+        bowColor: '#ec4899',
+        bowAccent: '#f472b6',
+        pupilMode: 'classic',
+        mouthMode: 'classic',
+        pose: 'wave',
+        accessory: 'ribbon',
+        hardware: 'heart',
+        quotes: ['粉紅色領結超搭吧🎀', '今天走甜美呆萌路線', '想掛在你的提袋上～'],
+        desc: '把黑領結換成嫩粉紅緞面蝴蝶結，頭上也別了一朵粉色小結，可愛到犯規。'
+      },
+      {
+        id: 'slipper-dodge',
+        name: '閃避藍白拖強',
+        category: 'classic',
+        rarity: 'R',
+        bellyLight: '#f8ebe0',
+        bellyMid: '#ecd5c0',
+        bellyShadow: '#d4b397',
+        shellBack: '#5a3118',
+        legColor: '#ba7f4d',
+        legLight: '#d49a68',
+        bowColor: '#1e1e1e',
+        bowAccent: '#3a3a3a',
+        pupilMode: 'dizzy',
+        mouthMode: 'nervous',
+        pose: 'panic',
+        accessory: 'slipper',
+        hardware: 'ball',
+        quotes: ['藍白拖不要過來😵', '剛剛差點被拍扁！', '我只是無辜娃娃啦'],
+        desc: '手邊垂著一隻迷你藍白拖布偶配件，超大白眼轉起暈頭轉向的逗趣小螺旋。'
+      },
+      {
+        id: 'chef-plush',
+        name: '深夜大廚強',
+        category: 'foodie',
+        rarity: 'R',
+        bellyLight: '#f8ebe0',
+        bellyMid: '#ecd5c0',
+        bellyShadow: '#d4b397',
+        shellBack: '#5a3118',
+        legColor: '#ba7f4d',
+        legLight: '#d49a68',
+        bowColor: '#dc2626',
+        bowAccent: '#f87171',
+        pupilMode: 'classic',
+        mouthMode: 'wide',
+        pose: 'classic',
+        accessory: 'chef',
+        hardware: 'ball',
+        quotes: ['今晚幫你煮宵夜👨‍🍳', '大廚招牌露齒微笑！', '流理台巡邏完畢'],
+        desc: '戴上蓬鬆白色小廚師帽、手握不織布小木杓，半夜廚房最忠實的呆萌試吃員。'
+      },
+      {
+        id: 'salary-plush',
+        name: '社畜加班強',
+        category: 'costume',
+        rarity: 'R',
+        bellyLight: '#f5e6da',
+        bellyMid: '#e6cfc0',
+        bellyShadow: '#ccb09d',
+        shellBack: '#4f2c18',
+        legColor: '#ad7547',
+        legLight: '#c78f61',
+        bowColor: '#1e293b',
+        bowAccent: '#475569',
+        pupilMode: 'tired',
+        mouthMode: 'nervous',
+        pose: 'classic',
+        accessory: 'tie',
+        hardware: 'ball',
+        quotes: ['笑著笑著就加班了☕', '靠冰美式續命…', '打不死的社畜精神！'],
+        desc: '把領結換成上班族紅領帶、手捧小咖啡杯，即使大眼微垂還是努力擠出職業露齒假笑。'
+      },
+      {
+        id: 'matcha-plush',
+        name: '宇治抹茶強',
+        category: 'foodie',
+        rarity: 'R',
+        bellyLight: '#e8f0d8',
+        bellyMid: '#cde0b2',
+        bellyShadow: '#a7c284',
+        shellBack: '#42612b',
+        legColor: '#7c9c55',
+        legLight: '#9bbd71',
+        bowColor: '#3f5c24',
+        bowAccent: '#658a40',
+        pupilMode: 'classic',
+        mouthMode: 'classic',
+        pose: 'classic',
+        accessory: 'sakura',
+        hardware: 'heart',
+        quotes: ['抹茶拿鐵口味🍵', '我是和菓子娃娃！', '頭上有小櫻花喔🌸'],
+        desc: '柔和治癒的抹茶牛奶色絨毛肚肚，頭頂點綴一朵不織布粉紅櫻花，清新感十足。'
+      },
+      {
+        id: 'sleepy-plush',
+        name: '睡帽賴床強',
+        category: 'costume',
+        rarity: 'N',
+        bellyLight: '#f8ebe0',
+        bellyMid: '#ecd5c0',
+        bellyShadow: '#d4b397',
+        shellBack: '#5a3118',
+        legColor: '#ba7f4d',
+        legLight: '#d49a68',
+        bowColor: '#4338ca',
+        bowAccent: '#6366f1',
+        pupilMode: 'sleepy',
+        mouthMode: 'classic',
+        pose: 'classic',
+        accessory: 'nightcap',
+        hardware: 'heart',
+        quotes: ['再睡五分鐘嘛…Zzz', '戴著睡帽也好想笑💤', '毛絨絨超好抱'],
+        desc: '大白眼蓋上一半慵懶小眼皮、頭頂星星毛線睡帽，連睡覺都在偷偷露齒微笑。'
+      },
+      {
+        id: 'cool-shades',
+        name: '墨鏡大佬強',
+        category: 'costume',
+        rarity: 'SR',
+        bellyLight: '#f8ebe0',
+        bellyMid: '#ecd5c0',
+        bellyShadow: '#d4b397',
+        shellBack: '#4a2511',
+        legColor: '#b37846',
+        legLight: '#cc915f',
+        bowColor: '#111111',
+        bowAccent: '#333333',
+        pupilMode: 'classic',
+        mouthMode: 'wide',
+        pose: 'wave',
+        accessory: 'shades',
+        hardware: 'gold',
+        quotes: ['叫我強哥就行😎', '這排掛鉤我罩的！', '黑領結配墨鏡最帥'],
+        desc: '硬是在兩顆超大白眼前面架上一副反光墨鏡，再搭金色粗項鍊，又帥又搞笑。'
+      },
+      {
+        id: 'strawberry-plush',
+        name: '草莓鮮奶強',
+        category: 'foodie',
+        rarity: 'SR',
+        bellyLight: '#fff0f3',
+        bellyMid: '#fad2dc',
+        bellyShadow: '#e6aab9',
+        shellBack: '#9e3e56',
+        legColor: '#d97a90',
+        legLight: '#f09cb0',
+        bowColor: '#e11d48',
+        bowAccent: '#fb7185',
+        pupilMode: 'classic',
+        mouthMode: 'classic',
+        pose: 'classic',
+        accessory: 'strawberry',
+        hardware: 'heart',
+        quotes: ['草莓牛奶毛絨款🍓', '甜到蛀牙也要露齒笑', '粉嫩嫩超欠捏！'],
+        desc: '整隻泡在草莓鮮奶裡的粉嫩絨毛限定色，頭頂還戴著一顆鮮紅小草莓布偶。'
+      },
+      {
+        id: 'ninja-plush',
+        name: '疾風忍者強',
+        category: 'costume',
+        rarity: 'R',
+        bellyLight: '#f8ebe0',
+        bellyMid: '#ecd5c0',
+        bellyShadow: '#d4b397',
+        shellBack: '#332929',
+        legColor: '#9c6a43',
+        legLight: '#b8845a',
+        bowColor: '#b91c1c',
+        bowAccent: '#dc2626',
+        pupilMode: 'side',
+        mouthMode: 'classic',
+        pose: 'panic',
+        accessory: 'ninja',
+        hardware: 'ball',
+        quotes: ['忍法・開燈消失術🥷', '別看我眼睛這麼大！', '掛包包防身專用'],
+        desc: '額頭繫著飄逸紅色忍者頭帶，雖然眼神很認真但大白眼還是藏不住滿滿喜感。'
+      },
+      {
+        id: 'angel-plush',
+        name: '天使光環強',
+        category: 'rare',
+        rarity: 'SR',
+        bellyLight: '#fffaf2',
+        bellyMid: '#f5e4d2',
+        bellyShadow: '#dec4aa',
+        shellBack: '#8a5d3b',
+        legColor: '#c99768',
+        legLight: '#e0b284',
+        bowColor: '#f59e0b',
+        bowAccent: '#fbbf24',
+        pupilMode: 'classic',
+        mouthMode: 'classic',
+        pose: 'wave',
+        accessory: 'angel',
+        hardware: 'gold',
+        quotes: ['我發誓我超乖😇', '守護你的鑰匙不弄丟', '純白小羽翼拍拍✨'],
+        desc: '頭頂懸浮金色毛絨光環與背後潔白小天使翅膀，溫柔守護你每天的心情。'
+      },
+      {
+        id: 'devil-plush',
+        name: '調皮惡魔強',
+        category: 'costume',
+        rarity: 'R',
+        bellyLight: '#f8e6e6',
+        bellyMid: '#ebd0d0',
+        bellyShadow: '#d1adad',
+        shellBack: '#5e1d26',
+        legColor: '#a85a5e',
+        legLight: '#c47579',
+        bowColor: '#7f1d1d',
+        bowAccent: '#b91c1c',
+        pupilMode: 'cross',
+        mouthMode: 'wide',
+        pose: 'wave',
+        accessory: 'devil',
+        hardware: 'heart',
+        quotes: ['嘿嘿嚇到你了吧😈', '半夜偷翻洋芋片！', '惡魔角也很可愛對吧'],
+        desc: '兩顆大白眼旁邊長出俏皮紅色小惡魔角，露出得意滿滿的大白牙燦笑。'
+      },
+      {
+        id: 'astro-plush',
+        name: '太空漫步強',
+        category: 'costume',
+        rarity: 'SR',
+        bellyLight: '#f8ebe0',
+        bellyMid: '#ecd5c0',
+        bellyShadow: '#d4b397',
+        shellBack: '#5a3118',
+        legColor: '#ba7f4d',
+        legLight: '#d49a68',
+        bowColor: '#0284c7',
+        bowAccent: '#38bdf8',
+        pupilMode: 'up',
+        mouthMode: 'classic',
+        pose: 'wave',
+        accessory: 'helmet',
+        hardware: 'ball',
+        quotes: ['登陸小王子星球🚀', '無重力飄浮超好玩', '太空也能露齒微笑！'],
+        desc: '戴上透明球形太空頭盔，準備飛向小王子的星空探險的大眼太空小強！'
+      },
+      {
+        id: 'lucky-plush',
+        name: '招財進寶強',
+        category: 'rare',
+        rarity: 'SR',
+        bellyLight: '#fff0e6',
+        bellyMid: '#f5d7c4',
+        bellyShadow: '#dbb59e',
+        shellBack: '#992c1b',
+        legColor: '#c46a45',
+        legLight: '#de8560',
+        bowColor: '#dc2626',
+        bowAccent: '#f87171',
+        pupilMode: 'classic',
+        mouthMode: 'wide',
+        pose: 'classic',
+        accessory: 'coin',
+        hardware: 'gold',
+        quotes: ['恭喜發財💰', '掛著馬上加薪中大獎！', '招財大眼強報到！'],
+        desc: '喜氣紅領結配手捧金色不織布「發」字大金幣，開運招財笑口常開。'
+      },
+      {
+        id: 'chicken-plush',
+        name: '夜市雞排強',
+        category: 'foodie',
+        rarity: 'R',
+        bellyLight: '#f8ebe0',
+        bellyMid: '#ecd5c0',
+        bellyShadow: '#d4b397',
+        shellBack: '#663814',
+        legColor: '#bd7c3e',
+        legLight: '#d99859',
+        bowColor: '#1e1e1e',
+        bowAccent: '#3a3a3a',
+        pupilMode: 'classic',
+        mouthMode: 'wide',
+        pose: 'classic',
+        accessory: 'chicken',
+        hardware: 'gold',
+        quotes: ['要切要辣嗎🍗', '夜市雞排香噴噴！', '打黑領結去逛夜市'],
+        desc: '打著經典黑領結、手裡抓著一袋酥脆不織布夜市大雞排的台味滿滿小強娃娃。'
+      },
+      {
+        id: 'rainbow-plush',
+        name: '夢幻棉花糖強',
+        category: 'rare',
+        rarity: 'SSR',
+        bellyLight: '#fff5fb',
+        bellyMid: '#f5dcf0',
+        bellyShadow: '#d9b4d4',
+        shellBack: '#7c4d96',
+        legColor: '#b584c4',
+        legLight: '#cfa3de',
+        bowColor: '#a855f7',
+        bowAccent: '#f472b6',
+        pupilMode: 'star',
+        mouthMode: 'wide',
+        pose: 'wave',
+        accessory: 'sparkles',
+        hardware: 'heart',
+        isRainbow: true,
+        quotes: ['棉花糖彩虹限定款🌈', '軟呼呼粉彩小強！', '少女心大爆發💖'],
+        desc: '夢幻馬卡龍漸層絨毛布料縫製，搭配閃閃星眸與彩色領結，可愛度直接突破天際。'
+      }
+    ];
+
+    const RARITY_STYLES = {
+      N:   { label: 'N 經典',     bg: '#e5e7eb', text: '#374151' },
+      R:   { label: 'R 精選',     bg: '#dbeafe', text: '#1d4ed8' },
+      SR:  { label: 'SR 稀有',    bg: '#fce7f3', text: '#be185d' },
+      SSR: { label: 'SSR 超稀有', bg: '#fef3c7', text: '#b45309' },
+      UR:  { label: 'UR 傳說',    bg: '#fde047', text: '#713f12' }
+    };
+
+    // =========================================================
+    // 2. WEB AUDIO SYNTH (Soft Plushie Squeak & Keychain Clink)
+    // =========================================================
+    let audioCtx = null;
+    let soundEnabled = true;
+
+    function getAudioCtx() {
+      if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playClinkSound(pitch = 1, volume = 0.065) {
+      if (!soundEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(1120 * pitch, now);
+      osc.frequency.exponentialRampToValueAtTime(760 * pitch, now + 0.045);
+
+      gain.gain.setValueAtTime(volume, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.06);
+    }
+
+    function playSqueakSound() {
+      if (!soundEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(520, now);
+      osc.frequency.exponentialRampToValueAtTime(980, now + 0.075);
+      osc.frequency.exponentialRampToValueAtTime(720, now + 0.14);
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.11, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.17);
+    }
+
+    function playGachaChime() {
+      if (!soundEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const notes = [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach((freq, i) => {
+        const now = ctx.currentTime + i * 0.075;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.095, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.25);
+      });
+    }
+
+    // =========================================================
+    // 3. PLUSHIE BIG-EYED COCKROACH CHARM SVG GENERATOR
+    // =========================================================
+    let svgUidCounter = 0;
+
+    function buildCharmSVG(design, options = {}) {
+      const uid = ++svgUidCounter;
+      const hw = options.hardware || design.hardware || 'ball';
+      const isFlying = Boolean(options.flying || design.forceWings);
+      const svgClass = options.large ? 'charm-svg-large' : 'charm-svg';
+
+      const bodyGradId = `body-grad-${uid}`;
+      const eyeGradId = `eye-grad-${uid}`;
+      const metalGradId = `metal-grad-${uid}`;
+      const bowGradId = `bow-grad-${uid}`;
+
+      let bodyStops = `
+        <stop offset="0%" stop-color="${design.bellyLight}"/>
+        <stop offset="62%" stop-color="${design.bellyMid}"/>
+        <stop offset="100%" stop-color="${design.bellyShadow}"/>
+      `;
+      if (design.isRainbow) {
+        bodyStops = `
+          <stop offset="0%" stop-color="#ffe0ef"/>
+          <stop offset="40%" stop-color="#fff2c6"/>
+          <stop offset="72%" stop-color="#d4f7eb"/>
+          <stop offset="100%" stop-color="#e3d5ff"/>
+        `;
+      }
+
+      const metalStops = hw === 'gold'
+        ? `<stop offset="0%" stop-color="#fff6cc"/><stop offset="52%" stop-color="#e5b84b"/><stop offset="100%" stop-color="#9e6d1c"/>`
+        : hw === 'heart'
+        ? `<stop offset="0%" stop-color="#ffe4ef"/><stop offset="55%" stop-color="#f472b6"/><stop offset="100%" stop-color="#be185d"/>`
+        : `<stop offset="0%" stop-color="#ffffff"/><stop offset="52%" stop-color="#cbd5e1"/><stop offset="100%" stop-color="#64748b"/>`;
+
+      let hardwareSVG = '';
+      if (hw === 'ball') {
+        hardwareSVG = `
+          <circle cx="70" cy="6" r="3.4" fill="url(#${metalGradId})"/>
+          <circle cx="70" cy="13.5" r="3.1" fill="url(#${metalGradId})"/>
+          <circle cx="70" cy="21" r="3.1" fill="url(#${metalGradId})"/>
+          <circle cx="70" cy="28.5" r="3.1" fill="url(#${metalGradId})"/>
+          <rect x="66.5" y="33" width="7" height="6.5" rx="2.5" fill="url(#${metalGradId})"/>
+          <circle cx="70" cy="44" r="5.2" fill="none" stroke="url(#${metalGradId})" stroke-width="2.5"/>
+        `;
+      } else if (hw === 'gold') {
+        hardwareSVG = `
+          <path d="M64 8 C64 2, 76 2, 76 8 L76 19 C76 26, 64 26, 64 19 Z" fill="none" stroke="url(#${metalGradId})" stroke-width="3.6" stroke-linejoin="round"/>
+          <path d="M74 14 L79 12" stroke="url(#${metalGradId})" stroke-width="2.4" stroke-linecap="round"/>
+          <rect x="67" y="24" width="6" height="5.5" rx="2" fill="url(#${metalGradId})"/>
+          <ellipse cx="70" cy="34" rx="4" ry="5.5" fill="none" stroke="url(#${metalGradId})" stroke-width="2.5"/>
+          <circle cx="70" cy="44" r="5.2" fill="none" stroke="url(#${metalGradId})" stroke-width="2.5"/>
+        `;
+      } else {
+        hardwareSVG = `
+          <path d="M70 25 C60 18, 58 8, 65 6 C68 5, 70 8, 70 10 C70 8, 72 5, 75 6 C82 8, 80 18, 70 25 Z" fill="none" stroke="url(#${metalGradId})" stroke-width="3.4" stroke-linejoin="round"/>
+          <ellipse cx="70" cy="33" rx="3.8" ry="5.2" fill="none" stroke="url(#${metalGradId})" stroke-width="2.4"/>
+          <circle cx="70" cy="44" r="5.2" fill="none" stroke="url(#${metalGradId})" stroke-width="2.4"/>
+        `;
+      }
+
+      let legsSVG = '';
+      if (design.pose === 'wave') {
+        legsSVG = `
+          <g class="plush-legs" stroke-linecap="round" fill="none">
+            <path d="M39 129 Q21 122 16 105" stroke="${design.legColor}" stroke-width="11.5"/>
+            <path d="M39 129 Q21 122 16 105" stroke="${design.legLight}" stroke-width="6.5"/>
+            <path d="M101 129 Q114 134 113 151" stroke="${design.legColor}" stroke-width="11.5"/>
+            <path d="M101 129 Q114 134 113 151" stroke="${design.legLight}" stroke-width="6.5"/>
+            <path d="M36 154 Q20 167 16 183" stroke="${design.legColor}" stroke-width="11"/>
+            <path d="M36 154 Q20 167 16 183" stroke="${design.legLight}" stroke-width="6"/>
+            <path d="M104 155 Q119 162 128 167" stroke="${design.legColor}" stroke-width="11"/>
+            <path d="M104 155 Q119 162 128 167" stroke="${design.legLight}" stroke-width="6"/>
+            <path d="M54 176 Q48 192 43 203" stroke="${design.legColor}" stroke-width="11"/>
+            <path d="M54 176 Q48 192 43 203" stroke="${design.legLight}" stroke-width="6"/>
+            <path d="M86 176 Q93 192 98 203" stroke="${design.legColor}" stroke-width="11"/>
+            <path d="M86 176 Q93 192 98 203" stroke="${design.legLight}" stroke-width="6"/>
+          </g>
+        `;
+      } else if (design.pose === 'panic') {
+        legsSVG = `
+          <g class="plush-legs" stroke-linecap="round" fill="none">
+            <path d="M38 129 Q20 120 14 109" stroke="${design.legColor}" stroke-width="11.5"/>
+            <path d="M38 129 Q20 120 14 109" stroke="${design.legLight}" stroke-width="6.5"/>
+            <path d="M102 129 Q120 120 126 109" stroke="${design.legColor}" stroke-width="11.5"/>
+            <path d="M102 129 Q120 120 126 109" stroke="${design.legLight}" stroke-width="6.5"/>
+            <path d="M36 155 Q18 160 11 169" stroke="${design.legColor}" stroke-width="11"/>
+            <path d="M36 155 Q18 160 11 169" stroke="${design.legLight}" stroke-width="6"/>
+            <path d="M104 155 Q122 160 129 169" stroke="${design.legColor}" stroke-width="11"/>
+            <path d="M104 155 Q122 160 129 169" stroke="${design.legLight}" stroke-width="6"/>
+            <path d="M54 176 Q44 191 37 201" stroke="${design.legColor}" stroke-width="11"/>
+            <path d="M54 176 Q44 191 37 201" stroke="${design.legLight}" stroke-width="6"/>
+            <path d="M86 176 Q96 191 103 201" stroke="${design.legColor}" stroke-width="11"/>
+            <path d="M86 176 Q96 191 103 201" stroke="${design.legLight}" stroke-width="6"/>
+          </g>
+        `;
+      } else {
+        legsSVG = `
+          <g class="plush-legs" stroke-linecap="round" fill="none">
+            <path d="M39 128 Q26 132 25 153" stroke="${design.legColor}" stroke-width="11.5"/>
+            <path d="M39 128 Q26 132 25 153" stroke="${design.legLight}" stroke-width="6.5"/>
+            <path d="M101 128 Q112 132 110 148" stroke="${design.legColor}" stroke-width="11.5"/>
+            <path d="M101 128 Q112 132 110 148" stroke="${design.legLight}" stroke-width="6.5"/>
+            <path d="M35 153 Q21 168 18 184" stroke="${design.legColor}" stroke-width="11"/>
+            <path d="M35 153 Q21 168 18 184" stroke="${design.legLight}" stroke-width="6"/>
+            <path d="M104 156 Q118 164 129 167" stroke="${design.legColor}" stroke-width="11"/>
+            <path d="M104 156 Q118 164 129 167" stroke="${design.legLight}" stroke-width="6"/>
+            <path d="M54 176 Q58 192 66 202" stroke="${design.legColor}" stroke-width="11"/>
+            <path d="M54 176 Q58 192 66 202" stroke="${design.legLight}" stroke-width="6"/>
+            <path d="M88 175 Q95 192 100 203" stroke="${design.legColor}" stroke-width="11"/>
+            <path d="M88 175 Q95 192 100 203" stroke="${design.legLight}" stroke-width="6"/>
+          </g>
+        `;
+      }
+
+      let pupilsSVG = '';
+      switch (design.pupilMode) {
+        case 'cross':
+          pupilsSVG = `
+            <circle cx="57" cy="70" r="3.6" fill="#5e3219"/>
+            <circle cx="83" cy="68" r="3.6" fill="#5e3219"/>
+            <circle cx="56" cy="68.8" r="1.1" fill="#ffffff" opacity="0.75"/>
+            <circle cx="82" cy="66.8" r="1.1" fill="#ffffff" opacity="0.75"/>
+          `;
+          break;
+        case 'side':
+          pupilsSVG = `
+            <circle cx="57" cy="68" r="3.5" fill="#5e3219"/>
+            <circle cx="95" cy="65" r="3.5" fill="#5e3219"/>
+            <circle cx="56" cy="66.8" r="1" fill="#ffffff" opacity="0.75"/>
+            <circle cx="94" cy="63.8" r="1" fill="#ffffff" opacity="0.75"/>
+          `;
+          break;
+        case 'outward':
+          pupilsSVG = `
+            <circle cx="45" cy="69" r="3.4" fill="#5e3219"/>
+            <circle cx="95" cy="66" r="3.4" fill="#5e3219"/>
+          `;
+          break;
+        case 'up':
+          pupilsSVG = `
+            <circle cx="51" cy="64" r="3.5" fill="#5e3219"/>
+            <circle cx="89" cy="61" r="3.5" fill="#5e3219"/>
+            <path d="M111 76 C114 81, 115 84, 111 85 C107 84, 108 81, 111 76 Z" fill="#67e8f9" stroke="#0891b2" stroke-width="1.2"/>
+          `;
+          break;
+        case 'star':
+          pupilsSVG = `
+            <path d="M53 64 L54.5 67.5 L58 69 L54.5 70.5 L53 74 L51.5 70.5 L48 69 L51.5 67.5 Z" fill="#b45309"/>
+            <path d="M87 61 L88.5 64.5 L92 66 L88.5 67.5 L87 71 L85.5 67.5 L82 66 L85.5 64.5 Z" fill="#b45309"/>
+          `;
+          break;
+        case 'dizzy':
+          pupilsSVG = `
+            <path d="M51 70 m-4.5 0 a4.5 4.5 0 1 0 9 0 a2.8 2.8 0 1 0 -5.6 0 a1.3 1.3 0 1 0 2.6 0" fill="none" stroke="#5e3219" stroke-width="2" stroke-linecap="round"/>
+            <path d="M89 67 m-4.5 0 a4.5 4.5 0 1 0 9 0 a2.8 2.8 0 1 0 -5.6 0 a1.3 1.3 0 1 0 2.6 0" fill="none" stroke="#5e3219" stroke-width="2" stroke-linecap="round"/>
+          `;
+          break;
+        case 'tired':
+          pupilsSVG = `
+            <circle cx="53" cy="72" r="3.5" fill="#5e3219"/>
+            <circle cx="87" cy="69" r="3.5" fill="#5e3219"/>
+            <path d="M33 66 Q51 69 69 65" fill="none" stroke="#b8987e" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M71 63 Q89 66 107 62" fill="none" stroke="#b8987e" stroke-width="3.2" stroke-linecap="round"/>
+          `;
+          break;
+        case 'sleepy':
+          pupilsSVG = `
+            <path d="M44 71 Q52 76 60 70" fill="none" stroke="#5e3219" stroke-width="2.8" stroke-linecap="round"/>
+            <path d="M80 68 Q88 73 96 67" fill="none" stroke="#5e3219" stroke-width="2.8" stroke-linecap="round"/>
+            <text x="108" y="60" font-size="13" font-weight="800" fill="#6366f1">Z</text>
+          `;
+          break;
+        default:
+          pupilsSVG = `
+            <circle cx="54" cy="67.5" r="3.6" fill="#5e3219"/>
+            <circle cx="85" cy="64.5" r="3.6" fill="#5e3219"/>
+            <circle cx="53.1" cy="66.4" r="1.05" fill="#ffffff" opacity="0.65"/>
+            <circle cx="84.1" cy="63.4" r="1.05" fill="#ffffff" opacity="0.65"/>
+          `;
+          break;
+      }
+
+      let mouthSVG = '';
+      if (design.mouthMode === 'wide') {
+        mouthSVG = `
+          <g>
+            <path d="M51 92 Q70 98 89 92 Q90 109 70 110.5 Q50 109 51 92 Z" fill="#ffffff" stroke="#e5d5c8" stroke-width="1"/>
+            <path d="M57 94.5 V107.5 M63.5 95.8 V109.2 M70 96.3 V109.6 M76.5 95.8 V109.2 M83 94.5 V107.5" stroke="#5a3420" stroke-width="2.3" stroke-linecap="round"/>
+          </g>
+        `;
+      } else if (design.mouthMode === 'nervous') {
+        mouthSVG = `
+          <g>
+            <rect x="54" y="95" width="32" height="12" rx="6" fill="#ffffff" stroke="#e5d5c8" stroke-width="1"/>
+            <path d="M60 96.2 V105.8 M66.5 96.2 V105.8 M73.5 96.2 V105.8 M80 96.2 V105.8" stroke="#5a3420" stroke-width="2.1" stroke-linecap="round"/>
+          </g>
+        `;
+      } else {
+        mouthSVG = `
+          <g>
+            <path d="M54 93 Q70 98.5 86 93 Q86.5 107.5 70 108.5 Q53.5 107.5 54 93 Z" fill="#ffffff" stroke="#e5d5c8" stroke-width="1"/>
+            <path d="M60 95.3 V106.5 M66.5 96.6 V107.6 M73.5 96.6 V107.6 M80 95.3 V106.5" stroke="#5a3420" stroke-width="2.3" stroke-linecap="round"/>
+          </g>
+        `;
+      }
+
+      const wingsSVG = isFlying ? `
+        <g class="wings-spread">
+          <g class="wing-flap-l">
+            <path d="M54 128 C22 98, 2 114, 9 136 C16 152, 40 146, 54 136 Z" fill="rgba(255, 246, 232, 0.88)" stroke="#6b4226" stroke-width="2.2"/>
+            <path d="M48 131 Q28 124 16 132" fill="none" stroke="#9c6644" stroke-width="1.5" opacity="0.65"/>
+          </g>
+          <g class="wing-flap-r">
+            <path d="M86 128 C118 98, 138 114, 131 136 C124 152, 100 146, 86 136 Z" fill="rgba(255, 246, 232, 0.88)" stroke="#6b4226" stroke-width="2.2"/>
+            <path d="M92 131 Q112 124 124 132" fill="none" stroke="#9c6644" stroke-width="1.5" opacity="0.65"/>
+          </g>
+        </g>
+      ` : '';
+
+      const showBowTie = design.accessory !== 'tie';
+      const bowTieSVG = showBowTie ? `
+        <g transform="translate(70, 122) rotate(-4)">
+          <ellipse cx="0" cy="4" rx="16" ry="7" fill="rgba(74, 42, 20, 0.16)"/>
+          <path d="M-2 0 C-10 -11, -21 -9, -20 1 C-19 10, -9 10, -2 3 Z" fill="url(#${bowGradId})" stroke="rgba(0,0,0,0.22)" stroke-width="1"/>
+          <path d="M2 0 C10 -11, 21 -9, 20 1 C19 10, 9 10, 2 3 Z" fill="url(#${bowGradId})" stroke="rgba(0,0,0,0.22)" stroke-width="1"/>
+          <ellipse cx="0" cy="1" rx="5.5" ry="6.8" fill="${design.bowColor}" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+        </g>
+      ` : '';
+
+      let accBackSVG = '';
+      let accFrontSVG = '';
+      switch (design.accessory) {
+        case 'tangerine':
+          accBackSVG = `
+            <path d="M35 112 C27 72, 40 44, 70 44 C100 44, 113 72, 105 112 Z" fill="#ff9800" stroke="#e65100" stroke-width="2.2"/>
+          `;
+          accFrontSVG = `
+            <path d="M33 88 C29 66, 44 46, 70 46 C96 46, 111 66, 107 88" fill="none" stroke="#ff9800" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 7"/>
+            <ellipse cx="70" cy="44" rx="11" ry="9" fill="#ff8f00" stroke="#e65100" stroke-width="1.8"/>
+            <path d="M70 36 C65 30, 59 32, 62 36 C64 38, 68 37, 70 36 Z" fill="#22c55e" stroke="#15803d" stroke-width="1.3"/>
+            <path d="M70 36 C75 30, 81 32, 78 36 C76 38, 72 37, 70 36 Z" fill="#4ade80" stroke="#15803d" stroke-width="1.3"/>
+          `;
+          break;
+        case 'crown':
+          accFrontSVG = `
+            <polygon points="56,56 59,41 65,49 70,38 75,49 81,41 84,56" fill="#fbbf24" stroke="#92400e" stroke-width="2" stroke-linejoin="round"/>
+            <circle cx="70" cy="50" r="2.3" fill="#ef4444"/>
+            <circle cx="62" cy="51" r="1.6" fill="#38bdf8"/>
+            <circle cx="78" cy="51" r="1.6" fill="#38bdf8"/>
+          `;
+          break;
+        case 'ribbon':
+          accFrontSVG = `
+            <g transform="translate(70, 50) rotate(-6)">
+              <path d="M0 0 C-10 -9, -18 -5, -16 3 C-14 10, -5 6, 0 2 Z" fill="#f472b6" stroke="#9d174d" stroke-width="1.8"/>
+              <path d="M0 0 C10 -9, 18 -5, 16 3 C14 10, 5 6, 0 2 Z" fill="#f472b6" stroke="#9d174d" stroke-width="1.8"/>
+              <circle cx="0" cy="1" r="4" fill="#fbcfe8" stroke="#9d174d" stroke-width="1.8"/>
+            </g>
+          `;
+          break;
+        case 'boba':
+          accFrontSVG = `
+            <g transform="translate(88, 124) rotate(9)">
+              <polygon points="4,7 24,7 21,32 7,32" fill="#f3d5b5" stroke="#5c3a21" stroke-width="1.8" stroke-linejoin="round"/>
+              <rect x="2" y="4" width="24" height="4.5" rx="2" fill="#ffffff" stroke="#5c3a21" stroke-width="1.5"/>
+              <line x1="15" y1="-5" x2="13" y2="12" stroke="#1e293b" stroke-width="2.8" stroke-linecap="round"/>
+              <circle cx="10" cy="27" r="2.2" fill="#2b1b12"/>
+              <circle cx="14.5" cy="28" r="2.2" fill="#2b1b12"/>
+              <circle cx="18" cy="26" r="2.2" fill="#2b1b12"/>
+              <circle cx="12.5" cy="23" r="2" fill="#2b1b12"/>
+            </g>
+          `;
+          break;
+        case 'slipper':
+          accFrontSVG = `
+            <g transform="translate(94, 122) rotate(14)">
+              <ellipse cx="11" cy="15" rx="9.5" ry="15.5" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+              <ellipse cx="11" cy="15" rx="6.8" ry="12.5" fill="#dbeafe"/>
+              <path d="M4 11 Q11 5 18 11 L17 16 Q11 11 5 16 Z" fill="#2563eb"/>
+            </g>
+          `;
+          break;
+        case 'chef':
+          accFrontSVG = `
+            <path d="M53 56 C49 44, 56 36, 63 40 C66 33, 74 33, 77 40 C84 36, 91 44, 87 56 Z" fill="#ffffff" stroke="#64748b" stroke-width="1.8" stroke-linejoin="round"/>
+            <rect x="53" y="52" width="34" height="6" rx="2.5" fill="#f8fafc" stroke="#64748b" stroke-width="1.6"/>
+            <g transform="translate(94, 126) rotate(16)">
+              <line x1="6" y1="24" x2="6" y2="7" stroke="#a16207" stroke-width="3.2" stroke-linecap="round"/>
+              <ellipse cx="6" cy="4" rx="5.5" ry="7" fill="#d97706" stroke="#78350f" stroke-width="1.6"/>
+            </g>
+          `;
+          break;
+        case 'tie':
+          accFrontSVG = `
+            <polygon points="65,117 75,117 72.5,124 76,144 70,150 64,144 67.5,124" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.6" stroke-linejoin="round"/>
+            <g transform="translate(92, 130)">
+              <rect x="0" y="4" width="15" height="17" rx="3" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+              <path d="M15 8 C20 8, 20 15, 15 15" fill="none" stroke="#334155" stroke-width="1.6"/>
+              <rect x="2.5" y="9" width="10" height="5.5" fill="#78350f" opacity="0.8"/>
+            </g>
+          `;
+          break;
+        case 'sakura':
+          accFrontSVG = `
+            <g transform="translate(70, 50)">
+              <circle cx="0" cy="-6" r="4.6" fill="#fbcfe8" stroke="#db2777" stroke-width="1.2"/>
+              <circle cx="5.7" cy="-1.5" r="4.6" fill="#fbcfe8" stroke="#db2777" stroke-width="1.2"/>
+              <circle cx="3.6" cy="5.2" r="4.6" fill="#fbcfe8" stroke="#db2777" stroke-width="1.2"/>
+              <circle cx="-3.6" cy="5.2" r="4.6" fill="#fbcfe8" stroke="#db2777" stroke-width="1.2"/>
+              <circle cx="-5.7" cy="-1.5" r="4.6" fill="#fbcfe8" stroke="#db2777" stroke-width="1.2"/>
+              <circle cx="0" cy="0" r="2.6" fill="#fde047"/>
+            </g>
+          `;
+          break;
+        case 'nightcap':
+          accFrontSVG = `
+            <path d="M51 56 C55 37, 79 34, 96 49 L85 58 Z" fill="#818cf8" stroke="#3730a3" stroke-width="2" stroke-linejoin="round"/>
+            <rect x="50" y="52" width="38" height="6.5" rx="3.2" fill="#e0e7ff" stroke="#3730a3" stroke-width="1.6"/>
+            <circle cx="98" cy="50" r="5.2" fill="#fef08a" stroke="#3730a3" stroke-width="1.6"/>
+          `;
+          break;
+        case 'shades':
+          accFrontSVG = `
+            <rect x="33" y="57" width="33" height="21" rx="7" fill="#18181b" stroke="#fbbf24" stroke-width="2.2"/>
+            <rect x="74" y="55" width="33" height="21" rx="7" fill="#18181b" stroke="#fbbf24" stroke-width="2.2"/>
+            <line x1="66" y1="65" x2="74" y2="64" stroke="#fbbf24" stroke-width="2.6"/>
+            <line x1="39" y1="71" x2="50" y2="61" stroke="#ffffff" stroke-width="2.4" opacity="0.55" stroke-linecap="round"/>
+            <line x1="80" y1="69" x2="91" y2="59" stroke="#ffffff" stroke-width="2.4" opacity="0.55" stroke-linecap="round"/>
+            <path d="M52 130 Q70 144 88 130" fill="none" stroke="#facc15" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 5"/>
+          `;
+          break;
+        case 'strawberry':
+          accFrontSVG = `
+            <path d="M62 49 C62 38, 78 38, 78 49 C78 56, 70 59, 70 59 C70 59, 62 56, 62 49 Z" fill="#f43f5e" stroke="#881337" stroke-width="1.8"/>
+            <path d="M64 41 L70 44 L76 41 L70 37 Z" fill="#22c55e" stroke="#14532d" stroke-width="1.3"/>
+            <circle cx="67" cy="48" r="1" fill="#fde047"/>
+            <circle cx="73" cy="49" r="1" fill="#fde047"/>
+            <circle cx="70" cy="53" r="1" fill="#fde047"/>
+          `;
+          break;
+        case 'ninja':
+          accFrontSVG = `
+            <path d="M38 83 Q70 79 102 83 L102 89 Q70 85 38 89 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.6"/>
+            <rect x="61" y="80" width="18" height="7" rx="2" fill="#cbd5e1" stroke="#334155" stroke-width="1.4"/>
+            <path d="M102 85 L116 79 L112 87 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.4"/>
+            <path d="M102 88 L115 94 L110 87 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.4"/>
+          `;
+          break;
+        case 'angel':
+          accBackSVG = `
+            <path d="M36 130 C16 116, 12 134, 22 144 C17 151, 29 155, 38 145 Z" fill="#ffffff" stroke="#94a3b8" stroke-width="1.8"/>
+            <path d="M104 130 C124 116, 128 134, 118 144 C123 151, 111 155, 102 145 Z" fill="#ffffff" stroke="#94a3b8" stroke-width="1.8"/>
+          `;
+          accFrontSVG = `
+            <ellipse cx="70" cy="43" rx="17" ry="4.8" fill="none" stroke="#facc15" stroke-width="3.6"/>
+            <ellipse cx="70" cy="43" rx="17" ry="4.8" fill="none" stroke="#fef9c3" stroke-width="1.3"/>
+          `;
+          break;
+        case 'devil':
+          accFrontSVG = `
+            <path d="M40 56 C33 46, 37 37, 47 45 Z" fill="#e11d48" stroke="#4c0519" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M100 54 C107 44, 103 35, 93 43 Z" fill="#e11d48" stroke="#4c0519" stroke-width="1.8" stroke-linejoin="round"/>
+          `;
+          break;
+        case 'helmet':
+          accFrontSVG = `
+            <circle cx="70" cy="82" r="41" fill="rgba(186, 230, 253, 0.22)" stroke="#38bdf8" stroke-width="2.5"/>
+            <path d="M42 62 A32 32 0 0 1 65 48" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" opacity="0.82"/>
+          `;
+          break;
+        case 'coin':
+          accFrontSVG = `
+            <g transform="translate(55, 134)">
+              <ellipse cx="15" cy="16" rx="13" ry="16" fill="#facc15" stroke="#92400e" stroke-width="2"/>
+              <ellipse cx="15" cy="16" rx="9" ry="12" fill="none" stroke="#b45309" stroke-width="1.2"/>
+              <text x="15" y="21" text-anchor="middle" font-size="13" font-weight="900" fill="#92400e">發</text>
+            </g>
+          `;
+          break;
+        case 'chicken':
+          accFrontSVG = `
+            <g transform="translate(88, 128) rotate(10)">
+              <ellipse cx="14" cy="10" rx="12" ry="9.5" fill="#d97706" stroke="#78350f" stroke-width="1.8"/>
+              <polygon points="3,12 25,12 22,30 6,30" fill="#fef3c7" stroke="#b45309" stroke-width="1.6"/>
+              <line x1="7" y1="18" x2="21" y2="18" stroke="#ef4444" stroke-width="2"/>
+            </g>
+          `;
+          break;
+        case 'sparkles':
+          accFrontSVG = `
+            <g class="rare-sparkle">
+              <path d="M22 60 L24.2 65 L29 67 L24.2 69 L22 74 L19.8 69 L15 67 L19.8 65 Z" fill="#fde047" stroke="#ca8a04" stroke-width="1"/>
+              <path d="M118 68 L120 72.5 L124.5 74 L120 75.5 L118 80 L116 75.5 L111.5 74 L116 72.5 Z" fill="#fef08a" stroke="#ca8a04" stroke-width="1"/>
+              <path d="M116 142 L117.6 145.5 L121 147 L117.6 148.5 L116 152 L114.4 148.5 L111 147 L114.4 145.5 Z" fill="#ffffff" stroke="#ca8a04" stroke-width="0.9"/>
+            </g>
+          `;
+          break;
+      }
+
+      return `
+        <svg viewBox="0 0 140 212" class="${svgClass}" aria-label="${design.name} 絨毛吊飾">
+          <defs>
+            <radialGradient id="${bodyGradId}" cx="45%" cy="35%" r="68%">
+              ${bodyStops}
+            </radialGradient>
+            <radialGradient id="${eyeGradId}" cx="38%" cy="32%" r="68%">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="72%" stop-color="#f5f6f8"/>
+              <stop offset="100%" stop-color="#dde1e7"/>
+            </radialGradient>
+            <linearGradient id="${metalGradId}" x1="0%" y1="0%" x2="100%" y2="100%">
+              ${metalStops}
+            </linearGradient>
+            <linearGradient id="${bowGradId}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${design.bowAccent}"/>
+              <stop offset="100%" stop-color="${design.bowColor}"/>
+            </linearGradient>
+          </defs>
+
+          ${hardwareSVG}
+
+          <path d="M66 56 L66 44 C66 41, 74 41, 74 44 L74 56" fill="none" stroke="#8a5a36" stroke-width="3.4" stroke-linecap="round"/>
+
+          <g>
+            <path class="antenna-l" d="M65 59 Q57 38 48 16" fill="none" stroke="#6f4324" stroke-width="4.4" stroke-linecap="round"/>
+            <path class="antenna-l" d="M65 59 Q57 38 48 16" fill="none" stroke="#8f5b37" stroke-width="1.6" stroke-linecap="round"/>
+            <path class="antenna-r" d="M75 59 Q83 36 93 15" fill="none" stroke="#6f4324" stroke-width="4.4" stroke-linecap="round"/>
+            <path class="antenna-r" d="M75 59 Q83 36 93 15" fill="none" stroke="#8f5b37" stroke-width="1.6" stroke-linecap="round"/>
+          </g>
+
+          ${accBackSVG}
+          ${wingsSVG}
+
+          <ellipse cx="70" cy="147" rx="40" ry="37" fill="${design.shellBack}"/>
+
+          ${legsSVG}
+
+          <g transform="translate(103, 168) rotate(32)">
+            <rect x="0" y="0" width="11" height="17" rx="1.8" fill="#f3f4f6" stroke="#cbd5e1" stroke-width="1"/>
+            <line x1="3.5" y1="4.5" x2="7.5" y2="4.5" stroke="#94a3b8" stroke-width="1.2" stroke-linecap="round"/>
+            <line x1="3.5" y1="8.5" x2="7.5" y2="8.5" stroke="#94a3b8" stroke-width="1.2" stroke-linecap="round"/>
+            <line x1="3.5" y1="12.5" x2="6.5" y2="12.5" stroke="#94a3b8" stroke-width="1.2" stroke-linecap="round"/>
+          </g>
+
+          <path d="M40 94
+                   C39 74, 52 63, 70 63
+                   C88 63, 101 74, 100 94
+                   C100 106, 95 114, 96 121
+                   C104 128, 108 140, 106 154
+                   C104 172, 90 183, 70 183
+                   C50 183, 36 172, 34 154
+                   C32 140, 36 128, 44 121
+                   C45 114, 40 106, 40 94 Z"
+                fill="url(#${bodyGradId})"
+                stroke="#cfa98b"
+                stroke-width="1.4"/>
+
+          <ellipse cx="48" cy="100" rx="5.5" ry="3.2" fill="#f4978e" opacity="0.28"/>
+          <ellipse cx="92" cy="100" rx="5.5" ry="3.2" fill="#f4978e" opacity="0.28"/>
+
+          <path d="M40 130 Q70 134 100 130" fill="none" stroke="#5a3420" stroke-width="2.2" stroke-linecap="round" opacity="0.9"/>
+          <path d="M35 153 Q70 160 105 153" fill="none" stroke="#5a3420" stroke-width="2.4" stroke-linecap="round" opacity="0.92"/>
+          <path d="M44 174 Q70 179 96 174" fill="none" stroke="#5a3420" stroke-width="1.5" stroke-linecap="round" opacity="0.35"/>
+
+          ${mouthSVG}
+
+          <ellipse cx="51" cy="83" rx="17" ry="4.5" fill="rgba(120, 82, 54, 0.16)"/>
+          <ellipse cx="89" cy="80" rx="17" ry="4.5" fill="rgba(120, 82, 54, 0.16)"/>
+
+          <g>
+            <ellipse cx="51" cy="70" rx="20" ry="16.5" transform="rotate(-12 51 70)" fill="url(#${eyeGradId})" stroke="#d6dbe2" stroke-width="1.3"/>
+            <ellipse cx="89" cy="67" rx="20" ry="16.5" transform="rotate(10 89 67)" fill="url(#${eyeGradId})" stroke="#d6dbe2" stroke-width="1.3"/>
+            ${pupilsSVG}
+          </g>
+
+          ${bowTieSVG}
+          ${accFrontSVG}
+        </svg>
+      `;
+    }
+
+    // =========================================================
+    // 4. PENDULUM PHYSICS ENGINE & WALL STATE
+    // =========================================================
+    const wallEl = document.getElementById('charm-wall');
+    const countEl = document.getElementById('charm-count');
+    const emptyStateEl = document.getElementById('empty-state');
+    const flyingBannerEl = document.getElementById('flying-banner');
+
+    let charmInstances = [];
+    let instanceIdSeq = 0;
+    let currentFilter = 'all';
+    let globalFlyingMode = false;
+    let inspectedInstance = null;
+
+    function createCharmInstance(design, options = {}) {
+      const id = ++instanceIdSeq;
+      const hw = options.hardware || design.hardware;
+      const slot = document.createElement('div');
+      slot.className = 'charm-slot charm-enter';
+      slot.dataset.id = String(id);
+      slot.dataset.category = design.category;
+      if (options.delayMs) {
+        slot.style.animationDelay = `${options.delayMs}ms`;
+      }
+
+      const rarityStyle = RARITY_STYLES[design.rarity] || RARITY_STYLES.N;
+
+      slot.innerHTML = `
+        <div class="hook-pin" aria-hidden="true"></div>
+        <div class="charm-pendulum ${globalFlyingMode || design.forceWings ? 'is-flying' : ''}" role="button" tabindex="0" aria-label="${design.name} 絨毛吊飾，點擊互動">
+          <div class="charm-svg-wrap">
+            ${buildCharmSVG(design, { hardware: hw, flying: globalFlyingMode })}
+          </div>
+        </div>
+        <div class="charm-meta">
+          <button type="button" class="inspect-trigger">${design.name}</button>
+          <span class="rarity-pill" style="background:${rarityStyle.bg};color:${rarityStyle.text};">${design.rarity}</span>
+        </div>
+      `;
+
+      const pendulumEl = slot.querySelector('.charm-pendulum');
+      const inspectBtn = slot.querySelector('.inspect-trigger');
+
+      const inst = {
+        id,
+        design,
+        hardware: hw,
+        el: slot,
+        pendulumEl,
+        angle: (Math.random() - 0.5) * 14,
+        velocity: (Math.random() - 0.5) * 2.1,
+        phase: Math.random() * Math.PI * 2,
+        lastHoverTs: 0
+      };
+
+      pendulumEl.addEventListener('pointerenter', (e) => {
+        const now = performance.now();
+        if (now - inst.lastHoverTs < 140) return;
+        inst.lastHoverTs = now;
+        const rect = pendulumEl.getBoundingClientRect();
+        const dir = e.clientX < rect.left + rect.width / 2 ? 1 : -1;
+        inst.velocity += dir * (2.5 + Math.random() * 1.4);
+        playClinkSound(0.9 + Math.random() * 0.35, 0.05);
+      });
+
+      let clickTimer = null;
+      pendulumEl.addEventListener('click', () => {
+        if (clickTimer) {
+          clearTimeout(clickTimer);
+          clickTimer = null;
+          openInspector(inst);
+          return;
+        }
+        clickTimer = setTimeout(() => {
+          clickTimer = null;
+          pokeCharm(inst);
+        }, 210);
+      });
+
+      pendulumEl.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          pokeCharm(inst);
+        }
+      });
+
+      inspectBtn.addEventListener('click', () => openInspector(inst));
+
+      return inst;
+    }
+
+    function pokeCharm(inst) {
+      const dir = Math.random() > 0.5 ? 1 : -1;
+      inst.velocity += dir * (5.0 + Math.random() * 2.4);
+      playSqueakSound();
+      showSpeechBubble(inst);
+    }
+
+    function showSpeechBubble(inst) {
+      const existing = inst.el.querySelector('.speech-pop');
+      if (existing) existing.remove();
+
+      const quote = inst.design.quotes[Math.floor(Math.random() * inst.design.quotes.length)];
+      const bubble = document.createElement('div');
+      bubble.className = 'speech-pop';
+      bubble.textContent = quote;
+      inst.el.appendChild(bubble);
+      setTimeout(() => bubble.remove(), 1400);
+    }
+
+    function addCharmToWall(design, options = {}) {
+      const inst = createCharmInstance(design, options);
+      charmInstances.push(inst);
+      if (currentFilter === 'all' || design.category === currentFilter) {
+        wallEl.appendChild(inst.el);
+      }
+      updateCounter();
+      return inst;
+    }
+
+    function updateCounter() {
+      const visibleCount = charmInstances.filter(
+        (c) => currentFilter === 'all' || c.design.category === currentFilter
+      ).length;
+      countEl.textContent = String(visibleCount);
+      emptyStateEl.classList.toggle('hidden', visibleCount > 0);
+    }
+
+    function applyFilter(filterKey) {
+      currentFilter = filterKey;
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.filter === filterKey);
+      });
+
+      wallEl.innerHTML = '';
+      charmInstances.forEach((inst) => {
+        if (currentFilter === 'all' || inst.design.category === currentFilter) {
+          wallEl.appendChild(inst.el);
+        }
+      });
+      updateCounter();
+    }
+
+    function refreshAllCharmSVGs() {
+      charmInstances.forEach((inst) => {
+        const wrap = inst.pendulumEl.querySelector('.charm-svg-wrap');
+        wrap.innerHTML = buildCharmSVG(inst.design, {
+          hardware: inst.hardware,
+          flying: globalFlyingMode
+        });
+        inst.pendulumEl.classList.toggle('is-flying', globalFlyingMode || Boolean(inst.design.forceWings));
+      });
+    }
+
+    let animTime = 0;
+    function tickPhysics() {
+      animTime += 0.025;
+      for (let i = 0; i < charmInstances.length; i++) {
+        const c = charmInstances[i];
+        const breezeTarget = globalFlyingMode
+          ? Math.sin(animTime * 4.5 + c.phase) * 7.5
+          : Math.sin(animTime * 0.85 + c.phase) * 1.4;
+
+        const spring = -0.052 * (c.angle - breezeTarget);
+        c.velocity = (c.velocity + spring) * 0.938;
+        c.angle += c.velocity;
+
+        if (c.angle > 36) { c.angle = 36; c.velocity *= -0.45; }
+        if (c.angle < -36) { c.angle = -36; c.velocity *= -0.45; }
+
+        c.pendulumEl.style.transform = `rotate(${c.angle.toFixed(2)}deg)`;
+      }
+      requestAnimationFrame(tickPhysics);
+    }
+
+    function initWall() {
+      charmInstances = [];
+      wallEl.innerHTML = '';
+      const featured = ROACH_DESIGNS.slice(0, 6);
+      const rest = ROACH_DESIGNS.slice(6).sort(() => Math.random() - 0.5);
+      [...featured, ...rest].forEach((design, idx) => {
+        addCharmToWall(design, { delayMs: Math.min(idx * 24, 480) });
+      });
+    }
+
+    function spawnBatch(count, onlyClassic = false) {
+      const maxCap = 96;
+      const room = Math.max(0, maxCap - charmInstances.length);
+      const toAdd = Math.min(count, room);
+
+      if (toAdd === 0) {
+        document.getElementById('status-hint').textContent = '展示牆已經掛滿 96 隻大眼小強娃娃吊飾了！再掛下去掛桿要撐不住啦！';
+        shakeWholeWall();
+        return;
+      }
+
+      const pool = onlyClassic
+        ? ROACH_DESIGNS.filter((d) => d.category === 'classic')
+        : (currentFilter === 'all' ? ROACH_DESIGNS : ROACH_DESIGNS.filter((d) => d.category === currentFilter));
+
+      for (let i = 0; i < toAdd; i++) {
+        const pick = pool[Math.floor(Math.random() * pool.length)];
+        const hwChoices = ['ball', 'gold', 'heart'];
+        const randHw = hwChoices[Math.floor(Math.random() * hwChoices.length)];
+        addCharmToWall(pick, { hardware: randHw, delayMs: i * 35 });
+      }
+      playSqueakSound();
+    }
+
+    function shakeWholeWall() {
+      charmInstances.forEach((inst, idx) => {
+        const waveDir = idx % 2 === 0 ? 1 : -1;
+        setTimeout(() => {
+          inst.velocity += waveDir * (4.5 + Math.random() * 4.5);
+        }, (idx % 12) * 18);
+      });
+      for (let k = 0; k < 5; k++) {
+        setTimeout(() => playClinkSound(0.85 + Math.random() * 0.5, 0.06), k * 55);
+      }
+      const visible = charmInstances.filter((c) => currentFilter === 'all' || c.design.category === currentFilter);
+      for (let j = 0; j < Math.min(3, visible.length); j++) {
+        const rand = visible[Math.floor(Math.random() * visible.length)];
+        showSpeechBubble(rand);
+      }
+    }
+
+    function toggleFlyingMode(forceValue) {
+      globalFlyingMode = typeof forceValue === 'boolean' ? forceValue : !globalFlyingMode;
+      const btn = document.getElementById('btn-flying-mode');
+      btn.setAttribute('aria-pressed', String(globalFlyingMode));
+      btn.textContent = globalFlyingMode ? '收起翅膀' : '全員起飛';
+      flyingBannerEl.classList.toggle('hidden', !globalFlyingMode);
+
+      refreshAllCharmSVGs();
+      if (globalFlyingMode) {
+        shakeWholeWall();
+      }
+    }
+
+    // =========================================================
+    // 5. 3D INSPECTOR MODAL
+    // =========================================================
+    const inspectorModal = document.getElementById('inspector-modal');
+    const inspectorTitle = document.getElementById('inspector-title');
+    const inspectorRarity = document.getElementById('inspector-rarity');
+    const inspectorDesc = document.getElementById('inspector-desc');
+    const inspectorCharm3D = document.getElementById('inspector-charm-3d');
+    const inspectorStage = document.getElementById('inspector-stage');
+
+    function renderInspectorCharm() {
+      if (!inspectedInstance) return;
+      inspectorCharm3D.innerHTML = buildCharmSVG(inspectedInstance.design, {
+        hardware: inspectedInstance.hardware,
+        flying: globalFlyingMode,
+        large: true
+      });
+      document.querySelectorAll('.hw-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.hw === inspectedInstance.hardware);
+      });
+    }
+
+    function openInspector(inst) {
+      inspectedInstance = inst;
+      const rStyle = RARITY_STYLES[inst.design.rarity] || RARITY_STYLES.N;
+      inspectorTitle.textContent = inst.design.name;
+      inspectorRarity.textContent = rStyle.label;
+      inspectorRarity.style.background = rStyle.bg;
+      inspectorRarity.style.color = rStyle.text;
+      inspectorDesc.textContent = inst.design.desc;
+      inspectorCharm3D.style.transform = 'rotateX(0deg) rotateY(0deg)';
+      renderInspectorCharm();
+      inspectorModal.classList.remove('hidden');
+      playSqueakSound();
+    }
+
+    function closeInspector() {
+      inspectorModal.classList.add('hidden');
+      inspectedInstance = null;
+    }
+
+    inspectorStage.addEventListener('pointermove', (e) => {
+      const rect = inspectorStage.getBoundingClientRect();
+      const nx = (e.clientX - rect.left) / rect.width - 0.5;
+      const ny = (e.clientY - rect.top) / rect.height - 0.5;
+      inspectorCharm3D.style.transform = `rotateY(${(nx * 36).toFixed(1)}deg) rotateX(${(-ny * 28).toFixed(1)}deg)`;
+    });
+
+    inspectorStage.addEventListener('pointerleave', () => {
+      inspectorCharm3D.style.transform = 'rotateX(0deg) rotateY(0deg)';
+    });
+
+    document.querySelectorAll('.hw-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (!inspectedInstance) return;
+        inspectedInstance.hardware = btn.dataset.hw;
+        renderInspectorCharm();
+        const wrap = inspectedInstance.pendulumEl.querySelector('.charm-svg-wrap');
+        wrap.innerHTML = buildCharmSVG(inspectedInstance.design, {
+          hardware: inspectedInstance.hardware,
+          flying: globalFlyingMode
+        });
+        playClinkSound(1.3, 0.08);
+      });
+    });
+
+    document.getElementById('btn-download-svg').addEventListener('click', () => {
+      if (!inspectedInstance) return;
+      const svgEl = inspectorCharm3D.querySelector('svg');
+      if (!svgEl) return;
+      const clone = svgEl.cloneNode(true);
+      clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+      const blob = new Blob([clone.outerHTML], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${inspectedInstance.design.id}-plush-roach-charm.svg`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('btn-clone-charm').addEventListener('click', () => {
+      if (!inspectedInstance) return;
+      const added = addCharmToWall(inspectedInstance.design, { hardware: inspectedInstance.hardware });
+      closeInspector();
+      added.el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(() => pokeCharm(added), 280);
+    });
+
+    document.getElementById('btn-close-inspector').addEventListener('click', closeInspector);
+    inspectorModal.addEventListener('click', (e) => {
+      if (e.target === inspectorModal) closeInspector();
+    });
+
+    // =========================================================
+    // 6. GACHA CAPSULE MODAL
+    // =========================================================
+    const gachaModal = document.getElementById('gacha-modal');
+    const gachaVisual = document.getElementById('gacha-visual');
+    const gachaCaption = document.getElementById('gacha-caption');
+
+    const CAPSULE_SVG = `
+      <svg viewBox="0 0 120 120" width="128" height="128">
+        <defs>
+          <linearGradient id="cap-top" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fdba74"/>
+            <stop offset="100%" stop-color="#f97316"/>
+          </linearGradient>
+        </defs>
+        <circle cx="60" cy="60" r="46" fill="#ffffff" stroke="#334155" stroke-width="4"/>
+        <path d="M14 60 A46 46 0 0 1 106 60 Z" fill="url(#cap-top)" stroke="#334155" stroke-width="4"/>
+        <line x1="14" y1="60" x2="106" y2="60" stroke="#334155" stroke-width="5"/>
+        <circle cx="60" cy="60" r="11" fill="#fef08a" stroke="#334155" stroke-width="4"/>
+        <path d="M32 34 A32 32 0 0 1 52 24" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.75"/>
+      </svg>
+    `;
+
+    function openGacha() {
+      gachaVisual.innerHTML = CAPSULE_SVG;
+      gachaCaption.innerHTML = `
+        <p style="font-size:14px;font-weight:800;">轉一隻大眼小強娃娃吊飾！</p>
+        <p style="font-size:12px;color:var(--muted);">有機會抽中 SSR 起飛強、UR 黃金大眼強</p>
+      `;
+      gachaModal.classList.remove('hidden');
+    }
+
+    function rollGacha() {
+      const btn = document.getElementById('btn-roll-gacha');
+      btn.disabled = true;
+      gachaVisual.innerHTML = `<div class="capsule-shaking">${CAPSULE_SVG}</div>`;
+      playClinkSound(0.95, 0.07);
+      setTimeout(() => playClinkSound(1.15, 0.07), 180);
+      setTimeout(() => playClinkSound(1.35, 0.07), 360);
+
+      setTimeout(() => {
+        const roll = Math.random();
+        let targetRarity = 'N';
+        if (roll > 0.90) targetRarity = 'UR';
+        else if (roll > 0.72) targetRarity = 'SSR';
+        else if (roll > 0.45) targetRarity = 'SR';
+        else if (roll > 0.18) targetRarity = 'R';
+
+        const pool = ROACH_DESIGNS.filter((d) => d.rarity === targetRarity);
+        const pick = pool[Math.floor(Math.random() * pool.length)] || ROACH_DESIGNS[0];
+        const rStyle = RARITY_STYLES[pick.rarity];
+
+        gachaVisual.innerHTML = `<div class="charm-enter">${buildCharmSVG(pick, { large: true })}</div>`;
+        gachaCaption.innerHTML = `
+          <div style="display:flex;align-items:center;justify-content:center;gap:6px;">
+            <span class="rarity-pill" style="background:${rStyle.bg};color:${rStyle.text};">${rStyle.label}</span>
+            <p style="font-size:14px;font-weight:800;margin:0;">抽中【${pick.name}】！</p>
+          </div>
+          <p style="font-size:12px;color:var(--muted);">已自動幫你掛到小強吊飾牆上囉 ✨</p>
+        `;
+        playGachaChime();
+
+        if (currentFilter !== 'all' && pick.category !== currentFilter) {
+          applyFilter('all');
+        }
+        addCharmToWall(pick, { delayMs: 0 });
+        btn.disabled = false;
+      }, 650);
+    }
+
+    document.getElementById('btn-gacha').addEventListener('click', openGacha);
+    document.getElementById('btn-roll-gacha').addEventListener('click', rollGacha);
+    document.getElementById('btn-close-gacha').addEventListener('click', () => gachaModal.classList.add('hidden'));
+    gachaModal.addEventListener('click', (e) => {
+      if (e.target === gachaModal) gachaModal.classList.add('hidden');
+    });
+
+    // =========================================================
+    // 7. WIRE UP TOOLBAR & EVENTS
+    // =========================================================
+    document.querySelectorAll('.filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => applyFilter(btn.dataset.filter));
+    });
+
+    document.getElementById('btn-add-classic').addEventListener('click', () => spawnBatch(8, true));
+    document.getElementById('btn-add-batch').addEventListener('click', () => spawnBatch(8, false));
+    document.getElementById('btn-add-more-bottom').addEventListener('click', () => spawnBatch(12, false));
+    document.getElementById('btn-shake-all').addEventListener('click', shakeWholeWall);
+    document.getElementById('btn-flying-mode').addEventListener('click', () => toggleFlyingMode());
+    document.getElementById('btn-calm-down').addEventListener('click', () => toggleFlyingMode(false));
+    document.getElementById('btn-reset-filter').addEventListener('click', () => applyFilter('all'));
+
+    document.getElementById('btn-reset-wall').addEventListener('click', () => {
+      applyFilter('all');
+      initWall();
+      playSqueakSound();
+    });
+
+    document.getElementById('btn-sound').addEventListener('click', (e) => {
+      soundEnabled = !soundEnabled;
+      e.currentTarget.setAttribute('aria-pressed', String(soundEnabled));
+      e.currentTarget.textContent = soundEnabled ? '音效：開' : '音效：關';
+      if (soundEnabled) playSqueakSound();
+    });
+
+    document.getElementById('btn-mobile-controls').addEventListener('click', () => {
+      document.getElementById('controls-panel').classList.toggle('open');
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeInspector();
+        gachaModal.classList.add('hidden');
+      }
+    });
+
+    // Boot!
+    initWall();
+    requestAnimationFrame(tickPhysics);
+  </script>
+</body>
+</html>

@@ -824,7 +824,7 @@
             <span class="count-badge">
               掛滿 <strong id="charm-count">24</strong> 隻
             </span>
-            <button id="btn-sound" type="button" class="btn" title="切換娃娃捏捏音效" aria-pressed="true">
+            <button id="btn-sound" type="button" class="btn" title="切換娃娃捏捏與小強起飛音效" aria-pressed="true">
               音效：開
             </button>
             <button id="btn-mobile-controls" type="button" class="btn btn-secondary mobile-only">
@@ -1540,6 +1540,323 @@
       });
     }
 
+    let wingNoiseBuffer = null;
+    let flyingBuzzNodes = null;
+
+    function getWingNoiseBuffer(ctx) {
+      if (wingNoiseBuffer && wingNoiseBuffer.sampleRate === ctx.sampleRate) {
+        return wingNoiseBuffer;
+      }
+      const length = Math.floor(ctx.sampleRate * 1.2);
+      const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < length; i++) {
+        data[i] = Math.random() * 2 - 1;
+      }
+      wingNoiseBuffer = buffer;
+      return buffer;
+    }
+
+    function playWingFlutter(duration = 0.16, volume = 0.085) {
+      if (!soundEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+
+      const noise = ctx.createBufferSource();
+      noise.buffer = getWingNoiseBuffer(ctx);
+      noise.loop = true;
+
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.setValueAtTime(1650 + Math.random() * 450, now);
+      filter.Q.setValueAtTime(2.0, now);
+
+      const env = ctx.createGain();
+      env.gain.setValueAtTime(0.0001, now);
+      env.gain.linearRampToValueAtTime(volume, now + 0.015);
+      env.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+      const tremoloGain = ctx.createGain();
+      tremoloGain.gain.setValueAtTime(0.55, now);
+
+      const lfo = ctx.createOscillator();
+      const lfoDepth = ctx.createGain();
+      lfo.type = 'triangle';
+      lfo.frequency.setValueAtTime(34 + Math.random() * 10, now);
+      lfoDepth.gain.setValueAtTime(0.45, now);
+      lfo.connect(lfoDepth);
+      lfoDepth.connect(tremoloGain.gain);
+
+      const buzz = ctx.createOscillator();
+      const buzzFilter = ctx.createBiquadFilter();
+      const buzzGain = ctx.createGain();
+      buzz.type = 'sawtooth';
+      buzz.frequency.setValueAtTime(165 + Math.random() * 35, now);
+      buzz.frequency.exponentialRampToValueAtTime(215 + Math.random() * 25, now + duration * 0.6);
+      buzzFilter.type = 'bandpass';
+      buzzFilter.frequency.setValueAtTime(920, now);
+      buzzFilter.Q.setValueAtTime(2.2, now);
+      buzzGain.gain.setValueAtTime(volume * 0.45, now);
+      buzzGain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+      noise.connect(filter);
+      filter.connect(tremoloGain);
+      tremoloGain.connect(env);
+      env.connect(ctx.destination);
+
+      buzz.connect(buzzFilter);
+      buzzFilter.connect(buzzGain);
+      buzzGain.connect(ctx.destination);
+
+      noise.start(now);
+      lfo.start(now);
+      buzz.start(now);
+      noise.stop(now + duration + 0.02);
+      lfo.stop(now + duration + 0.02);
+      buzz.stop(now + duration + 0.02);
+    }
+
+    function playTakeoffSound({ swarm = false } = {}) {
+      if (!soundEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+
+      const baseNow = ctx.currentTime;
+      const voices = swarm
+        ? [
+            { delay: 0.0, dur: 0.78, f0: 142, fPeak: 245, fEnd: 198, rate: 34, gain: 0.13 },
+            { delay: 0.07, dur: 0.85, f0: 168, fPeak: 278, fEnd: 222, rate: 40, gain: 0.12 },
+            { delay: 0.15, dur: 0.92, f0: 192, fPeak: 310, fEnd: 240, rate: 46, gain: 0.10 }
+          ]
+        : [
+            { delay: 0.0, dur: 0.56, f0: 155, fPeak: 265, fEnd: 205, rate: 38, gain: 0.15 }
+          ];
+
+      voices.forEach((v) => {
+        const start = baseNow + v.delay;
+        const end = start + v.dur;
+
+        // 1) Crisp wing-cover snap pop ("啪!")
+        const snap = ctx.createBufferSource();
+        snap.buffer = getWingNoiseBuffer(ctx);
+        const snapFilter = ctx.createBiquadFilter();
+        snapFilter.type = 'bandpass';
+        snapFilter.frequency.setValueAtTime(2400, start);
+        snapFilter.Q.setValueAtTime(1.8, start);
+        const snapGain = ctx.createGain();
+        snapGain.gain.setValueAtTime(0.0001, start);
+        snapGain.gain.linearRampToValueAtTime(v.gain * 1.15, start + 0.006);
+        snapGain.gain.exponentialRampToValueAtTime(0.0001, start + 0.042);
+        snap.connect(snapFilter);
+        snapFilter.connect(snapGain);
+        snapGain.connect(ctx.destination);
+        snap.start(start);
+        snap.stop(start + 0.05);
+
+        // 2) Rapid wingbeat-modulated buzz ("嗡嗡嗡嗡—")
+        const osc = ctx.createOscillator();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(v.f0, start);
+        osc.frequency.exponentialRampToValueAtTime(v.fPeak, start + v.dur * 0.34);
+        osc.frequency.exponentialRampToValueAtTime(v.fEnd, end);
+
+        const buzzFilter = ctx.createBiquadFilter();
+        buzzFilter.type = 'bandpass';
+        buzzFilter.frequency.setValueAtTime(720, start);
+        buzzFilter.frequency.exponentialRampToValueAtTime(1550, start + v.dur * 0.32);
+        buzzFilter.frequency.exponentialRampToValueAtTime(1020, end);
+        buzzFilter.Q.setValueAtTime(2.1, start);
+
+        // 3) Papery wing-flap rustle chopped at wingbeat rate
+        const wingNoise = ctx.createBufferSource();
+        wingNoise.buffer = getWingNoiseBuffer(ctx);
+        wingNoise.loop = true;
+
+        const noiseFilter = ctx.createBiquadFilter();
+        noiseFilter.type = 'bandpass';
+        noiseFilter.frequency.setValueAtTime(1450, start);
+        noiseFilter.frequency.exponentialRampToValueAtTime(2550, start + v.dur * 0.35);
+        noiseFilter.frequency.exponentialRampToValueAtTime(1750, end);
+        noiseFilter.Q.setValueAtTime(1.6, start);
+
+        const noiseLevel = ctx.createGain();
+        noiseLevel.gain.setValueAtTime(0.85, start);
+
+        const mixBus = ctx.createGain();
+        mixBus.gain.setValueAtTime(0.55, start);
+
+        const wingLfo = ctx.createOscillator();
+        const wingLfoDepth = ctx.createGain();
+        wingLfo.type = 'triangle';
+        wingLfo.frequency.setValueAtTime(v.rate * 0.85, start);
+        wingLfo.frequency.linearRampToValueAtTime(v.rate * 1.18, start + v.dur * 0.35);
+        wingLfo.frequency.linearRampToValueAtTime(v.rate, end);
+        wingLfoDepth.gain.setValueAtTime(0.45, start);
+        wingLfo.connect(wingLfoDepth);
+        wingLfoDepth.connect(mixBus.gain);
+
+        const env = ctx.createGain();
+        env.gain.setValueAtTime(0.0001, start);
+        env.gain.linearRampToValueAtTime(v.gain, start + 0.045);
+        env.gain.setValueAtTime(v.gain * 0.92, start + v.dur * 0.52);
+        env.gain.exponentialRampToValueAtTime(0.0001, end);
+
+        osc.connect(buzzFilter);
+        buzzFilter.connect(mixBus);
+
+        wingNoise.connect(noiseFilter);
+        noiseFilter.connect(noiseLevel);
+        noiseLevel.connect(mixBus);
+
+        mixBus.connect(env);
+        env.connect(ctx.destination);
+
+        osc.start(start);
+        wingNoise.start(start);
+        wingLfo.start(start);
+        osc.stop(end + 0.02);
+        wingNoise.stop(end + 0.02);
+        wingLfo.stop(end + 0.02);
+      });
+
+      // 4) Playful plushie "起飛！" rising chirp accent for swarm takeoff
+      if (swarm) {
+        const chirp = ctx.createOscillator();
+        const chirpGain = ctx.createGain();
+        chirp.type = 'triangle';
+        chirp.frequency.setValueAtTime(420, baseNow + 0.02);
+        chirp.frequency.exponentialRampToValueAtTime(980, baseNow + 0.22);
+        chirpGain.gain.setValueAtTime(0.0001, baseNow + 0.02);
+        chirpGain.gain.linearRampToValueAtTime(0.055, baseNow + 0.07);
+        chirpGain.gain.exponentialRampToValueAtTime(0.0001, baseNow + 0.25);
+        chirp.connect(chirpGain);
+        chirpGain.connect(ctx.destination);
+        chirp.start(baseNow + 0.02);
+        chirp.stop(baseNow + 0.26);
+      }
+    }
+
+    function startFlyingBuzzLoop() {
+      if (!soundEnabled || !globalFlyingMode) return;
+      if (flyingBuzzNodes) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+
+      const now = ctx.currentTime;
+
+      const osc1 = ctx.createOscillator();
+      const osc2 = ctx.createOscillator();
+      osc1.type = 'sawtooth';
+      osc2.type = 'sawtooth';
+      osc1.frequency.setValueAtTime(172, now);
+      osc2.frequency.setValueAtTime(184, now);
+
+      const buzzFilter = ctx.createBiquadFilter();
+      buzzFilter.type = 'bandpass';
+      buzzFilter.frequency.setValueAtTime(980, now);
+      buzzFilter.Q.setValueAtTime(2.0, now);
+
+      const noise = ctx.createBufferSource();
+      noise.buffer = getWingNoiseBuffer(ctx);
+      noise.loop = true;
+
+      const noiseFilter = ctx.createBiquadFilter();
+      noiseFilter.type = 'bandpass';
+      noiseFilter.frequency.setValueAtTime(1780, now);
+      noiseFilter.Q.setValueAtTime(1.8, now);
+
+      const noiseGain = ctx.createGain();
+      noiseGain.gain.setValueAtTime(0.75, now);
+
+      const flutterGain = ctx.createGain();
+      flutterGain.gain.setValueAtTime(0.58, now);
+
+      const wingLfo = ctx.createOscillator();
+      const wingLfoDepth = ctx.createGain();
+      wingLfo.type = 'triangle';
+      wingLfo.frequency.setValueAtTime(34, now);
+      wingLfoDepth.gain.setValueAtTime(0.4, now);
+      wingLfo.connect(wingLfoDepth);
+      wingLfoDepth.connect(flutterGain.gain);
+
+      const swayLfo = ctx.createOscillator();
+      const swayDepth = ctx.createGain();
+      swayLfo.type = 'sine';
+      swayLfo.frequency.setValueAtTime(1.4, now);
+      swayDepth.gain.setValueAtTime(180, now);
+      swayLfo.connect(swayDepth);
+      swayDepth.connect(buzzFilter.frequency);
+
+      const masterGain = ctx.createGain();
+      masterGain.gain.setValueAtTime(0.0001, now);
+      masterGain.gain.linearRampToValueAtTime(0.052, now + 0.45);
+
+      osc1.connect(buzzFilter);
+      osc2.connect(buzzFilter);
+      buzzFilter.connect(flutterGain);
+
+      noise.connect(noiseFilter);
+      noiseFilter.connect(noiseGain);
+      noiseGain.connect(flutterGain);
+
+      flutterGain.connect(masterGain);
+      masterGain.connect(ctx.destination);
+
+      osc1.start(now);
+      osc2.start(now);
+      noise.start(now);
+      wingLfo.start(now);
+      swayLfo.start(now);
+
+      flyingBuzzNodes = {
+        ctx,
+        masterGain,
+        stopables: [osc1, osc2, noise, wingLfo, swayLfo]
+      };
+    }
+
+    function stopFlyingBuzzLoop() {
+      if (!flyingBuzzNodes) return;
+      const nodes = flyingBuzzNodes;
+      flyingBuzzNodes = null;
+      const now = nodes.ctx.currentTime;
+      try {
+        nodes.masterGain.gain.cancelScheduledValues(now);
+        nodes.masterGain.gain.setValueAtTime(Math.max(0.0001, nodes.masterGain.gain.value), now);
+        nodes.masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
+      } catch (_) {}
+      setTimeout(() => {
+        nodes.stopables.forEach((n) => {
+          try { n.stop(); } catch (_) {}
+          try { n.disconnect(); } catch (_) {}
+        });
+        try { nodes.masterGain.disconnect(); } catch (_) {}
+      }, 200);
+    }
+
+    function playLandingSound() {
+      if (!soundEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(340, now);
+      osc.frequency.exponentialRampToValueAtTime(125, now + 0.19);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(0.09, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.21);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.22);
+
+      playWingFlutter(0.14, 0.055);
+    }
+
     // =========================================================
     // 3. PLUSHIE BIG-EYED COCKROACH CHARM SVG GENERATOR
     // =========================================================
@@ -2085,7 +2402,11 @@
         const rect = pendulumEl.getBoundingClientRect();
         const dir = e.clientX < rect.left + rect.width / 2 ? 1 : -1;
         inst.velocity += dir * (2.5 + Math.random() * 1.4);
-        playClinkSound(0.9 + Math.random() * 0.35, 0.05);
+        if (globalFlyingMode || inst.design.forceWings) {
+          playWingFlutter(0.15, 0.085);
+        } else {
+          playClinkSound(0.9 + Math.random() * 0.35, 0.05);
+        }
       });
 
       let clickTimer = null;
@@ -2117,7 +2438,11 @@
     function pokeCharm(inst) {
       const dir = Math.random() > 0.5 ? 1 : -1;
       inst.velocity += dir * (5.0 + Math.random() * 2.4);
-      playSqueakSound();
+      if (globalFlyingMode || inst.design.forceWings) {
+        playTakeoffSound({ swarm: false });
+      } else {
+        playSqueakSound();
+      }
       showSpeechBubble(inst);
     }
 
@@ -2250,7 +2575,9 @@
     }
 
     function toggleFlyingMode(forceValue) {
-      globalFlyingMode = typeof forceValue === 'boolean' ? forceValue : !globalFlyingMode;
+      const nextValue = typeof forceValue === 'boolean' ? forceValue : !globalFlyingMode;
+      const changed = nextValue !== globalFlyingMode;
+      globalFlyingMode = nextValue;
       const btn = document.getElementById('btn-flying-mode');
       btn.setAttribute('aria-pressed', String(globalFlyingMode));
       btn.textContent = globalFlyingMode ? '收起翅膀' : '全員起飛';
@@ -2259,6 +2586,15 @@
       refreshAllCharmSVGs();
       if (globalFlyingMode) {
         shakeWholeWall();
+        if (changed) {
+          playTakeoffSound({ swarm: true });
+        }
+        startFlyingBuzzLoop();
+      } else {
+        stopFlyingBuzzLoop();
+        if (changed) {
+          playLandingSound();
+        }
       }
     }
 
@@ -2295,7 +2631,11 @@
       inspectorCharm3D.style.transform = 'rotateX(0deg) rotateY(0deg)';
       renderInspectorCharm();
       inspectorModal.classList.remove('hidden');
-      playSqueakSound();
+      if (globalFlyingMode || inst.design.forceWings) {
+        playTakeoffSound({ swarm: false });
+      } else {
+        playSqueakSound();
+      }
     }
 
     function closeInspector() {
@@ -2419,6 +2759,9 @@
           <p style="font-size:12px;color:var(--muted);">已自動幫你掛到小強吊飾牆上囉 ✨</p>
         `;
         playGachaChime();
+        if (pick.forceWings) {
+          setTimeout(() => playTakeoffSound({ swarm: false }), 260);
+        }
 
         if (currentFilter !== 'all' && pick.category !== currentFilter) {
           applyFilter('all');
@@ -2460,7 +2803,23 @@
       soundEnabled = !soundEnabled;
       e.currentTarget.setAttribute('aria-pressed', String(soundEnabled));
       e.currentTarget.textContent = soundEnabled ? '音效：開' : '音效：關';
-      if (soundEnabled) playSqueakSound();
+      if (soundEnabled) {
+        if (globalFlyingMode) {
+          startFlyingBuzzLoop();
+        } else {
+          playSqueakSound();
+        }
+      } else {
+        stopFlyingBuzzLoop();
+      }
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        stopFlyingBuzzLoop();
+      } else if (soundEnabled && globalFlyingMode) {
+        startFlyingBuzzLoop();
+      }
     });
 
     document.getElementById('btn-mobile-controls').addEventListener('click', () => {
